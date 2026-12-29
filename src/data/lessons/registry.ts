@@ -3,6 +3,8 @@ import type { FlatLessonRef } from '../syllabus';
 import { FORMULAS } from './formulaLibrary';
 import { TOPIC_DEFINITIONS } from './topicDefinitions';
 import { TOPIC_CODE_EXAMPLES } from './topicCodeExamples';
+import { START_HERE_CORE_LESSONS } from './startHereCore';
+import { MATH_BRIDGE_CORE_LESSONS } from './mathBridgeCore';
 import { PYTHON_CORE_LESSONS } from './pythonCore';
 import { STATS_CORE_LESSONS } from './statsCore';
 import { ML_CORE_LESSONS } from './mlCore';
@@ -14,6 +16,8 @@ import { MCP_CORE_LESSONS } from './mcpCore';
 import { LLM_FINETUNE_CORE_LESSONS } from './llmFinetuneCore';
 
 const BESPOKE_LESSONS: Record<string, LessonContent> = {
+  ...START_HERE_CORE_LESSONS,
+  ...MATH_BRIDGE_CORE_LESSONS,
   ...PYTHON_CORE_LESSONS,
   ...STATS_CORE_LESSONS,
   ...ML_CORE_LESSONS,
@@ -57,7 +61,7 @@ function pickFormulas(ref: FlatLessonRef): FormulaItem[] {
   if (text.includes('line-equation')) push('linearReg');
   if (text.includes('multiple-linear')) push('multipleLinearReg');
   if (text.includes('linear-regression') && list.length === 0) push('linearReg');
-  if (text.includes('mse') || (text.includes('cost-function') && ref.section.number === 27)) push('mse');
+  if (text.includes('mse') || (text.includes('cost-function') && ref.section.slug === 'linear-regression')) push('mse');
   if (text.includes('mae')) push('mae');
   if (text.includes('gradient-descent') || text.includes('sgd') || text.includes('momentum') || text.includes('adam') || text.includes('rmsprop') || text.includes('adagrad')) push('gradientDescent');
   if (text.includes('ridge')) push('ridgeCost');
@@ -86,8 +90,22 @@ function pickFormulas(ref: FlatLessonRef): FormulaItem[] {
 }
 
 function pickDiagram(ref: FlatLessonRef): DiagramKind {
-  const s = ref.section.number;
+  // Map current section numbers back cleanly onto canonical diagram slots
+  const secNum = ref.section.number;
   const slug = ref.subtopic.slug;
+  if (ref.module.slug === 'start-here') {
+    if (slug === 'what-is-ai-ml-llm') return 'ml-overview';
+    if (slug === 'how-to-self-learn-ai') return 'interview-roleplay';
+    if (slug === 'files-terminal-apis-json') return 'tool-calling';
+    if (slug === 'reading-python-errors') return 'python-exception';
+    if (slug === 'choosing-free-ai-tools') return 'python-execution';
+    return 'nlp-pipeline';
+  }
+  if (ref.section.slug === 'math-foundations-bridge') {
+    if (slug.includes('derivative') || slug.includes('chain-rule')) return 'gradient-descent';
+    return 'correlation-scatter';
+  }
+  const s = secNum <= 26 ? secNum - 1 : secNum - 2;
   if (s === 1 || s === 2) return 'python-execution';
   if (s === 3) return 'control-flow';
   if (s === 4 || s === 7) return 'data-structures';
@@ -347,7 +365,6 @@ function resolveCodeExample(
 ): { hasCode: boolean; example: LessonContent['codeExample'] } {
   const slug = ref.subtopic.slug;
   const title = ref.subtopic.title;
-  const sec = ref.section.number;
 
   // Empty placeholder when hidden
   const emptyExample: LessonContent['codeExample'] = {
@@ -430,8 +447,8 @@ function resolveCodeExample(
     };
   }
 
-  // 4. Genuine SQLite3 runnable example for §14
-  if (sec === 14 && slug !== 'database-fundamentals') {
+  // 4. Genuine SQLite3 runnable example for Python SQLite3 section
+  if (ref.section.slug === 'sqlite3' && slug !== 'database-fundamentals') {
     return {
       hasCode: true,
       example: {
@@ -456,6 +473,8 @@ function resolveCodeExample(
 
 function getModuleAnalogy(mod: ModuleSlug, title: string): string {
   switch (mod) {
+    case 'start-here':
+      return `${title} is like learning the layout of a kitchen before cooking your first meal — once you see where the tools live, everything feels calm and easy.`;
     case 'python':
       return `Learning ${title} is like organizing a chef’s kitchen — clear labels, reusable tools, and clean steps let you build complex software without chaos.`;
     case 'statistics':

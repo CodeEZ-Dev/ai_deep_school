@@ -12,7 +12,7 @@ export const MLOPS_MODULE: ModuleMeta = {
   difficultyRange: 'Beginner → Advanced',
   sections: [
     {
-      number: 46,
+      number: 48,
       slug: 'docker',
       title: 'Docker',
       moduleSlug: 'mlops',
@@ -30,7 +30,7 @@ export const MLOPS_MODULE: ModuleMeta = {
       ],
     },
     {
-      number: 47,
+      number: 49,
       slug: 'git-github',
       title: 'Git and GitHub',
       moduleSlug: 'mlops',
@@ -49,7 +49,7 @@ export const MLOPS_MODULE: ModuleMeta = {
       ],
     },
     {
-      number: 48,
+      number: 50,
       slug: 'end-to-end-ml-deployment',
       title: 'End-to-End ML Deployment',
       moduleSlug: 'mlops',
@@ -71,7 +71,7 @@ export const MLOPS_MODULE: ModuleMeta = {
       ],
     },
     {
-      number: 49,
+      number: 51,
       slug: 'end-to-end-mlops-project',
       title: 'End-to-End MLOps Project',
       moduleSlug: 'mlops',
@@ -101,7 +101,7 @@ export const MLOPS_MODULE: ModuleMeta = {
       ],
     },
     {
-      number: 50,
+      number: 52,
       slug: 'mlflow-dagshub-bentoml',
       title: 'MLflow, DagsHub and BentoML',
       moduleSlug: 'mlops',

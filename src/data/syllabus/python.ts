@@ -12,7 +12,7 @@ export const PYTHON_MODULE: ModuleMeta = {
   difficultyRange: 'Beginner → Advanced',
   sections: [
     {
-      number: 1,
+      number: 2,
       slug: 'getting-started',
       title: 'Getting Started',
       moduleSlug: 'python',
@@ -39,7 +39,7 @@ export const PYTHON_MODULE: ModuleMeta = {
       ],
     },
     {
-      number: 2,
+      number: 3,
       slug: 'python-programming-language',
       title: 'Python Programming Language',
       moduleSlug: 'python',
@@ -120,7 +120,7 @@ export const PYTHON_MODULE: ModuleMeta = {
       ],
     },
     {
-      number: 3,
+      number: 4,
       slug: 'control-flow',
       title: 'Python Control Flow',
       moduleSlug: 'python',
@@ -165,7 +165,7 @@ export const PYTHON_MODULE: ModuleMeta = {
       ],
     },
     {
-      number: 4,
+      number: 5,
       slug: 'inbuilt-data-structures',
       title: 'Inbuilt Data Structures',
       moduleSlug: 'python',
@@ -237,7 +237,7 @@ export const PYTHON_MODULE: ModuleMeta = {
       ],
     },
     {
-      number: 5,
+      number: 6,
       slug: 'functions',
       title: 'Functions',
       moduleSlug: 'python',
@@ -309,7 +309,7 @@ export const PYTHON_MODULE: ModuleMeta = {
       ],
     },
     {
-      number: 6,
+      number: 7,
       slug: 'function-practice',
       title: 'Function Practice',
       moduleSlug: 'python',
@@ -368,7 +368,7 @@ export const PYTHON_MODULE: ModuleMeta = {
       ],
     },
     {
-      number: 7,
+      number: 8,
       slug: 'data-structure-practice',
       title: 'Data Structure Practice',
       moduleSlug: 'python',
@@ -392,7 +392,7 @@ export const PYTHON_MODULE: ModuleMeta = {
       ],
     },
     {
-      number: 8,
+      number: 9,
       slug: 'modules-and-packages',
       title: 'Modules and Packages',
       moduleSlug: 'python',
@@ -405,7 +405,7 @@ export const PYTHON_MODULE: ModuleMeta = {
       ],
     },
     {
-      number: 9,
+      number: 10,
       slug: 'file-handling',
       title: 'File Handling',
       moduleSlug: 'python',
@@ -417,7 +417,7 @@ export const PYTHON_MODULE: ModuleMeta = {
       ],
     },
     {
-      number: 10,
+      number: 11,
       slug: 'exception-handling',
       title: 'Exception Handling',
       moduleSlug: 'python',
@@ -431,7 +431,7 @@ export const PYTHON_MODULE: ModuleMeta = {
       ],
     },
     {
-      number: 11,
+      number: 12,
       slug: 'oop',
       title: 'Object-Oriented Programming',
       moduleSlug: 'python',
@@ -450,7 +450,7 @@ export const PYTHON_MODULE: ModuleMeta = {
       ],
     },
     {
-      number: 12,
+      number: 13,
       slug: 'advanced-python',
       title: 'Advanced Python',
       moduleSlug: 'python',
@@ -468,7 +468,7 @@ export const PYTHON_MODULE: ModuleMeta = {
       ],
     },
     {
-      number: 13,
+      number: 14,
       slug: 'data-analysis-python',
       title: 'Data Analysis with Python',
       moduleSlug: 'python',
@@ -484,7 +484,7 @@ export const PYTHON_MODULE: ModuleMeta = {
       ],
     },
     {
-      number: 14,
+      number: 15,
       slug: 'sqlite3',
       title: 'SQLite3',
       moduleSlug: 'python',
@@ -499,7 +499,7 @@ export const PYTHON_MODULE: ModuleMeta = {
       ],
     },
     {
-      number: 15,
+      number: 16,
       slug: 'logging',
       title: 'Logging',
       moduleSlug: 'python',
@@ -513,7 +513,7 @@ export const PYTHON_MODULE: ModuleMeta = {
       ],
     },
     {
-      number: 16,
+      number: 17,
       slug: 'concurrency',
       title: 'Multithreading and Multiprocessing',
       moduleSlug: 'python',
@@ -529,7 +529,7 @@ export const PYTHON_MODULE: ModuleMeta = {
       ],
     },
     {
-      number: 17,
+      number: 18,
       slug: 'memory-management',
       title: 'Memory Management',
       moduleSlug: 'python',
@@ -542,7 +542,7 @@ export const PYTHON_MODULE: ModuleMeta = {
       ],
     },
     {
-      number: 18,
+      number: 19,
       slug: 'flask',
       title: 'Flask Framework',
       moduleSlug: 'python',
@@ -559,7 +559,7 @@ export const PYTHON_MODULE: ModuleMeta = {
       ],
     },
     {
-      number: 19,
+      number: 20,
       slug: 'streamlit',
       title: 'Streamlit',
       moduleSlug: 'python',

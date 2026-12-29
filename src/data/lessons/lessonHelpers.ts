@@ -29,12 +29,14 @@ export interface BespokeLessonInput {
   introduction: string;
   simpleExplanation: string;
   whyImportant: string;
+  whyBullets?: string[];
   analogy: string;
   realWorldApplications: string[];
   conceptualSteps: { title: string; detail: string }[];
   mathIntuition: string;
   formulas?: FormulaItem[];
   workedExamples: WorkedExample[];
+  hasCodeExample?: boolean;
   codeExample: CodeExample;
   diagram: { kind: DiagramKind; title: string; caption: string };
   advantages: string[];

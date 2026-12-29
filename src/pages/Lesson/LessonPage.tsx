@@ -88,7 +88,7 @@ export const LessonPage: React.FC = () => {
   const { moduleSlug = '', slug = '' } = useParams();
   const { isLessonComplete, toggleLessonComplete, recordVisit } = useAcademy();
   const [openExercises, setOpenExercises] = useState<Record<number, boolean>>({});
-  const [openInterviews, setOpenInterviews] = useState<Record<number, boolean>>({ 0: true });
+  const [openInterviews, setOpenInterviews] = useState<Record<number, boolean>>({});
   const [rightPanelTab, setRightPanelTab] = useState<'ide' | 'companion'>('ide');
   const [splitMode, setSplitMode] = useState(true);
 

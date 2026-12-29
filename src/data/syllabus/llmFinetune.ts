@@ -12,7 +12,7 @@ export const LLM_FINETUNE_MODULE: ModuleMeta = {
   difficultyRange: 'Intermediate → Advanced',
   sections: [
     {
-      number: 116,
+      number: 118,
       slug: 'ft-getting-started-gpu',
       title: 'Fine-Tuning Setup & GPU Environment',
       moduleSlug: 'llm-finetune',
@@ -24,7 +24,7 @@ export const LLM_FINETUNE_MODULE: ModuleMeta = {
       ],
     },
     {
-      number: 117,
+      number: 119,
       slug: 'ft-hello-transformers',
       title: 'Hello Transformers & Hugging Face Pipelines',
       moduleSlug: 'llm-finetune',
@@ -57,7 +57,7 @@ export const LLM_FINETUNE_MODULE: ModuleMeta = {
       ],
     },
     {
-      number: 118,
+      number: 120,
       slug: 'ft-transformers-core-concepts',
       title: 'Transformer Architectures & Basic LLM Concepts',
       moduleSlug: 'llm-finetune',
@@ -80,7 +80,7 @@ export const LLM_FINETUNE_MODULE: ModuleMeta = {
       ],
     },
     {
-      number: 119,
+      number: 121,
       slug: 'ft-bert-theory',
       title: 'BERT Architecture Theory',
       moduleSlug: 'llm-finetune',
@@ -98,7 +98,7 @@ export const LLM_FINETUNE_MODULE: ModuleMeta = {
       ],
     },
     {
-      number: 120,
+      number: 122,
       slug: 'ft-bert-sentiment-project',
       title: 'Fine-Tuning BERT for Multi-Class Sentiment (Tweets)',
       moduleSlug: 'llm-finetune',
@@ -123,7 +123,7 @@ export const LLM_FINETUNE_MODULE: ModuleMeta = {
       ],
     },
     {
-      number: 121,
+      number: 123,
       slug: 'ft-knowledge-distillation',
       title: 'Knowledge Distillation: DistilBERT, MobileBERT & TinyBERT',
       moduleSlug: 'llm-finetune',
@@ -145,7 +145,7 @@ export const LLM_FINETUNE_MODULE: ModuleMeta = {
       ],
     },
     {
-      number: 122,
+      number: 124,
       slug: 'ft-distilled-fake-news',
       title: 'Fine-Tune Distilled BERT for Fake News Detection',
       moduleSlug: 'llm-finetune',
@@ -164,7 +164,7 @@ export const LLM_FINETUNE_MODULE: ModuleMeta = {
       ],
     },
     {
-      number: 123,
+      number: 125,
       slug: 'ft-distilbert-ner',
       title: 'Fine-Tune DistilBERT for Named Entity Recognition',
       moduleSlug: 'llm-finetune',
@@ -185,7 +185,7 @@ export const LLM_FINETUNE_MODULE: ModuleMeta = {
       ],
     },
     {
-      number: 124,
+      number: 126,
       slug: 'ft-t5-summarization',
       title: 'Fine-Tune T5 for Custom Text Summarization',
       moduleSlug: 'llm-finetune',
@@ -202,7 +202,7 @@ export const LLM_FINETUNE_MODULE: ModuleMeta = {
       ],
     },
     {
-      number: 125,
+      number: 127,
       slug: 'ft-vit-image-classification',
       title: 'Fine-Tune Vision Transformer (ViT) for Image Classification',
       moduleSlug: 'llm-finetune',
@@ -220,7 +220,7 @@ export const LLM_FINETUNE_MODULE: ModuleMeta = {
       ],
     },
     {
-      number: 126,
+      number: 128,
       slug: 'ft-custom-llm-theory',
       title: 'LLM Fine-Tuning Theory: Phi-2, PEFT, LoRA & QLoRA',
       moduleSlug: 'llm-finetune',
@@ -239,7 +239,7 @@ export const LLM_FINETUNE_MODULE: ModuleMeta = {
       ],
     },
     {
-      number: 127,
+      number: 129,
       slug: 'ft-phi2-custom-data',
       title: 'Fine-Tune Phi-2 on Custom Product Data',
       moduleSlug: 'llm-finetune',
@@ -258,7 +258,7 @@ export const LLM_FINETUNE_MODULE: ModuleMeta = {
       ],
     },
     {
-      number: 128,
+      number: 130,
       slug: 'ft-llama-chat-tuning',
       title: 'Fine-Tune LLaMA / TinyLLaMA as a Chat Model',
       moduleSlug: 'llm-finetune',
@@ -276,7 +276,7 @@ export const LLM_FINETUNE_MODULE: ModuleMeta = {
       ],
     },
     {
-      number: 129,
+      number: 131,
       slug: 'ft-qwen3-tts-cloning',
       title: 'Qwen3-TTS Voice Cloning with Audio LLMs',
       moduleSlug: 'llm-finetune',
@@ -300,7 +300,7 @@ export const LLM_FINETUNE_MODULE: ModuleMeta = {
       ],
     },
     {
-      number: 130,
+      number: 132,
       slug: 'ft-qwen3-tts-finetune',
       title: 'Qwen3-TTS Fine-Tuning on Custom Audio Data',
       moduleSlug: 'llm-finetune',
@@ -317,29 +317,6 @@ export const LLM_FINETUNE_MODULE: ModuleMeta = {
         { slug: 'ft-qft-test', title: 'Test the Fine-Tuned Audio LLM', shortDesc: 'Evaluating pronunciation, timbre consistency, prosody, and unseen sentences.', difficulty: 'Intermediate', readTimeMinutes: 4, keywords: ['evaluation', 'MOS', 'similarity'], language: 'Python' },
         { slug: 'ft-qft-hd-story', title: 'Generate an HD Audio Story', shortDesc: 'Long-form synthesis stitching clean high-sample-rate narration segments.', difficulty: 'Intermediate', readTimeMinutes: 6, keywords: ['HD audio', 'synthesis', 'postprocess'], language: 'Python' },
         { slug: 'ft-qft-upload-hf', title: 'Upload Fine-Tuned Audio LLM to Hugging Face', shortDesc: 'Publishing safetensors, tokenizer config, model card, and consent statement.', difficulty: 'Intermediate', readTimeMinutes: 8, keywords: ['push_to_hub', 'Hugging Face', 'model card'], language: 'Python' },
-      ],
-    },
-    {
-      number: 131,
-      slug: 'ft-2026-benchmarks',
-      title: '2026 LLM Benchmarking & Architecture Teardowns',
-      moduleSlug: 'llm-finetune',
-      description: 'Real hardware benchmarks, KV cache math, sparse attention teardowns, CPU inference, and frontier open-weight comparisons.',
-      subtopics: [
-        { slug: 'ft-bench-nemotron-muse', title: 'Nemotron 3.5 vs Muse Glimmer 30B (RTX 5090)', shortDesc: 'Tokens/sec, reasoning quality, VRAM footprint, and quantization trade-offs on RTX 5090.', difficulty: 'Advanced', readTimeMinutes: 12, keywords: ['Nemotron 3.5', 'Muse Glimmer', 'RTX 5090'], language: 'Conceptual' },
-        { slug: 'ft-bench-qwen38-nemotron', title: 'Qwen 3.8 27B vs Nemotron 3.5 vs Muse Glimmer', shortDesc: '3-way head-to-head comparison across coding, math, speed, and context retention.', difficulty: 'Advanced', readTimeMinutes: 16, keywords: ['Qwen 3.8', 'benchmark', 'RTX 5090'], language: 'Conceptual' },
-        { slug: 'ft-bench-kv-cache', title: 'Qwen 3.8 27B Speed Settings & KV Cache Explained', shortDesc: 'How KV cache quantization (FP8/Q8) slashes VRAM and unlocks huge local contexts.', difficulty: 'Advanced', readTimeMinutes: 30, keywords: ['KV cache', 'FP8', 'throughput', 'TTFT'], language: 'Math' },
-        { slug: 'ft-bench-qwen-evolution', title: 'Qwen 3.8 vs 3.5 vs 3.6 Architecture Teardown', shortDesc: 'Tracking GQA, hybrid attention, MLP ratios, and MoE vs dense scaling evolution.', difficulty: 'Advanced', readTimeMinutes: 32, keywords: ['Qwen', 'GQA', 'architecture teardown'], language: 'Conceptual' },
-        { slug: 'ft-bench-qwen-uncensored', title: 'Uncensored & Abliterated Open-Weight Models Explained', shortDesc: 'Safety alignment mechanics, refusal vectors, and responsible research evaluation.', difficulty: 'Advanced', readTimeMinutes: 21, keywords: ['abliteration', 'alignment', 'safety'], language: 'Conceptual' },
-        { slug: 'ft-bench-qwen4-teardown', title: 'Qwen 3.8 Flash Next (Qwen 4) Architecture Teardown', shortDesc: 'Next-gen fast hybrid architecture optimizing active parameters per token.', difficulty: 'Advanced', readTimeMinutes: 30, keywords: ['Qwen 4', 'Flash Next', 'MoE'], language: 'Conceptual' },
-        { slug: 'ft-bench-qwen4-cpu', title: 'Running Qwen 3.8 Flash Next (Qwen 4) on CPU Only', shortDesc: 'Memory bandwidth bottlenecks, GGUF quants, llama.cpp flags, and practical tok/s.', difficulty: 'Advanced', readTimeMinutes: 32, keywords: ['CPU inference', 'GGUF', 'llama.cpp'], language: 'Conceptual' },
-        { slug: 'ft-bench-ornith-gemma4', title: 'Ornith 1.5 (9B/35B) vs Qwen 3.8 & Gemma 4', shortDesc: 'Benchmarking mid-sized open weights for coding, instruction following, and memory.', difficulty: 'Advanced', readTimeMinutes: 35, keywords: ['Ornith 1.5', 'Gemma 4', 'benchmark'], language: 'Conceptual' },
-        { slug: 'ft-bench-granite-42', title: 'IBM Granite 4.2 vs Qwen 3.8 27B & Gemma 4', shortDesc: 'Enterprise licensing, tool calling, structured outputs, and accuracy comparison.', difficulty: 'Advanced', readTimeMinutes: 18, keywords: ['Granite 4.2', 'enterprise', 'comparison'], language: 'Conceptual' },
-        { slug: 'ft-bench-deepseek-qwen-cpu', title: 'DeepSeek V4 Flash & Qwen 4 on CPU Only', shortDesc: 'RAM sizing, NUMA tuning, and hybrid offload strategies for sparse MoE models.', difficulty: 'Advanced', readTimeMinutes: 35, keywords: ['DeepSeek V4 Flash', 'CPU', 'MoE offload'], language: 'Conceptual' },
-        { slug: 'ft-bench-m5-max', title: 'Qwen 3.8 27B Speed on MacBook Pro M5 Max', shortDesc: 'Unified memory bandwidth, MLX vs llama.cpp Metal kernels, and battery efficiency.', difficulty: 'Advanced', readTimeMinutes: 13, keywords: ['M5 Max', 'MLX', 'unified memory'], language: 'Conceptual' },
-        { slug: 'ft-bench-harness-agent', title: 'Qwen 3.8 27B with DeepSeek Harness Agent', shortDesc: 'Pairing strong local coding weights with structured tool-calling agent harnesses.', difficulty: 'Advanced', readTimeMinutes: 22, keywords: ['agent harness', 'local coding', 'Qwen 3.8'], language: 'Conceptual' },
-        { slug: 'ft-bench-deepseek-v41-dsa', title: 'DeepSeek V4.1 Flash: DSA & CSA2 Sparse Attention', shortDesc: 'Deep architectural dive into sparse attention patterns cutting O(n²) KV overhead.', difficulty: 'Advanced', readTimeMinutes: 50, keywords: ['DeepSeek V4.1', 'DSA', 'CSA2', 'sparse attention'], language: 'Math' },
-        { slug: 'ft-bench-glm-53', title: 'How GLM 5.3 and GLM 5.3 Flash Work', shortDesc: 'Architectural teardown of GLM 5.3 reasoning depth, routing, and fast Flash variants.', difficulty: 'Advanced', readTimeMinutes: 32, keywords: ['GLM 5.3', 'Flash', 'architecture'], language: 'Conceptual' },
       ],
     },
   ],

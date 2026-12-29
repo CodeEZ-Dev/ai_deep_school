@@ -12,7 +12,7 @@ export const STATS_MODULE: ModuleMeta = {
   difficultyRange: 'Beginner → Advanced',
   sections: [
     {
-      number: 20,
+      number: 21,
       slug: 'intro-statistics',
       title: 'Introduction to Statistics',
       moduleSlug: 'statistics',
@@ -37,7 +37,7 @@ export const STATS_MODULE: ModuleMeta = {
       ],
     },
     {
-      number: 21,
+      number: 22,
       slug: 'probability',
       title: 'Probability',
       moduleSlug: 'statistics',
@@ -53,7 +53,7 @@ export const STATS_MODULE: ModuleMeta = {
       ],
     },
     {
-      number: 22,
+      number: 23,
       slug: 'probability-distributions',
       title: 'Probability Distributions',
       moduleSlug: 'statistics',
@@ -74,7 +74,7 @@ export const STATS_MODULE: ModuleMeta = {
       ],
     },
     {
-      number: 23,
+      number: 24,
       slug: 'inferential-statistics',
       title: 'Inferential Statistics',
       moduleSlug: 'statistics',
@@ -96,7 +96,7 @@ export const STATS_MODULE: ModuleMeta = {
       ],
     },
     {
-      number: 24,
+      number: 25,
       slug: 'feature-engineering',
       title: 'Feature Engineering',
       moduleSlug: 'statistics',
@@ -114,7 +114,7 @@ export const STATS_MODULE: ModuleMeta = {
       ],
     },
     {
-      number: 25,
+      number: 26,
       slug: 'eda',
       title: 'Exploratory Data Analysis',
       moduleSlug: 'statistics',
@@ -128,6 +128,23 @@ export const STATS_MODULE: ModuleMeta = {
         { slug: 'correlation-analysis', title: 'Correlation Analysis', shortDesc: 'Detecting multicollinearity and spotting strong target predictors.', difficulty: 'Intermediate', readTimeMinutes: 10, keywords: ['correlation matrix', 'multicollinearity', 'VIF'], language: 'Python' },
         { slug: 'eda-data-cleaning', title: 'Data Cleaning', shortDesc: 'Systematic cleaning checklists that prevent silent garbage-in errors.', difficulty: 'Beginner', readTimeMinutes: 10, keywords: ['cleaning', 'validation', 'pipeline'], language: 'Python' },
         { slug: 'feature-engineering-workflow', title: 'Feature Engineering Workflow', shortDesc: 'Putting EDA, cleaning, and Scikit-learn ColumnTransformer together.', difficulty: 'Intermediate', readTimeMinutes: 12, keywords: ['ColumnTransformer', 'Pipeline', 'leakage'], language: 'Python' },
+      ],
+    },
+    {
+      number: 27,
+      slug: 'math-foundations-bridge',
+      title: 'Linear Algebra & Calculus Intuition Bridge',
+      moduleSlug: 'statistics',
+      description: 'Gentle, visual prerequisites connecting dot products, matrices, derivatives, and the chain rule directly to ML and Deep Learning.',
+      isExpandedSection: true,
+      expandedNote: 'Added to bridge the gap for beginners before PCA, Gradient Descent, Backpropagation, and Attention.',
+      subtopics: [
+        { slug: 'vectors-dot-product', title: 'Vectors & Dot Product', shortDesc: 'Representing features and weights as lists of numbers and scoring alignment.', difficulty: 'Beginner', readTimeMinutes: 9, keywords: ['vector', 'dot product', 'linear algebra', 'similarity'], language: 'Math', isExpandedCurriculum: true },
+        { slug: 'matrices-multiplication', title: 'Matrices & Matrix Multiplication', shortDesc: 'Row-by-column dot products powering datasets, neural layers, and batched GPU math.', difficulty: 'Beginner', readTimeMinutes: 10, keywords: ['matrix', 'shape', 'matmul', 'linear algebra'], language: 'Math', isExpandedCurriculum: true },
+        { slug: 'transpose-shapes', title: 'Transpose, Identity & Shape Rules', shortDesc: 'Avoiding the #1 shape mismatch bug across NumPy, PyTorch, and Attention QKᵀ.', difficulty: 'Beginner', readTimeMinutes: 8, keywords: ['transpose', 'shape', 'broadcasting'], language: 'Math', isExpandedCurriculum: true },
+        { slug: 'derivatives-slope', title: 'Derivatives & Slope Intuition', shortDesc: 'Instantaneous rate of change guiding models downhill toward lower error.', difficulty: 'Beginner', readTimeMinutes: 9, keywords: ['derivative', 'slope', 'calculus', 'gradient descent'], language: 'Math', isExpandedCurriculum: true },
+        { slug: 'partial-derivatives-gradients', title: 'Partial Derivatives & Gradients', shortDesc: 'Finding the steepest slope when a loss depends on millions of weights at once.', difficulty: 'Intermediate', readTimeMinutes: 10, keywords: ['partial derivative', 'gradient', 'multivariable'], language: 'Math', isExpandedCurriculum: true },
+        { slug: 'chain-rule-intuition', title: 'Chain Rule Intuition (For Backprop)', shortDesc: 'Multiplying gear-ratio slopes backward through nested neural network layers.', difficulty: 'Intermediate', readTimeMinutes: 10, keywords: ['chain rule', 'backpropagation', 'autograd'], language: 'Math', isExpandedCurriculum: true },
       ],
     },
   ],

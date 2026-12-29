@@ -12,7 +12,7 @@ export const DL_MODULE: ModuleMeta = {
   difficultyRange: 'Beginner → Advanced',
   sections: [
     {
-      number: 52,
+      number: 54,
       slug: 'deep-learning-foundations',
       title: 'Deep Learning',
       moduleSlug: 'deep-learning',
@@ -58,7 +58,7 @@ export const DL_MODULE: ModuleMeta = {
       ],
     },
     {
-      number: 53,
+      number: 55,
       slug: 'ann-project',
       title: 'End-to-End ANN Project',
       moduleSlug: 'deep-learning',
@@ -77,7 +77,7 @@ export const DL_MODULE: ModuleMeta = {
       ],
     },
     {
-      number: 54,
+      number: 56,
       slug: 'nlp-deep-learning',
       title: 'NLP with Deep Learning',
       moduleSlug: 'deep-learning',
@@ -89,7 +89,7 @@ export const DL_MODULE: ModuleMeta = {
       ],
     },
     {
-      number: 55,
+      number: 57,
       slug: 'simple-rnn',
       title: 'Simple RNN',
       moduleSlug: 'deep-learning',
@@ -103,7 +103,7 @@ export const DL_MODULE: ModuleMeta = {
       ],
     },
     {
-      number: 56,
+      number: 58,
       slug: 'rnn-project',
       title: 'RNN End-to-End Project',
       moduleSlug: 'deep-learning',
@@ -120,7 +120,7 @@ export const DL_MODULE: ModuleMeta = {
       ],
     },
     {
-      number: 57,
+      number: 59,
       slug: 'lstm-gru',
       title: 'LSTM and GRU',
       moduleSlug: 'deep-learning',
@@ -139,7 +139,7 @@ export const DL_MODULE: ModuleMeta = {
       ],
     },
     {
-      number: 58,
+      number: 60,
       slug: 'lstm-gru-project',
       title: 'LSTM and GRU Project',
       moduleSlug: 'deep-learning',
@@ -156,7 +156,7 @@ export const DL_MODULE: ModuleMeta = {
       ],
     },
     {
-      number: 59,
+      number: 61,
       slug: 'bidirectional-rnn',
       title: 'Bidirectional RNN',
       moduleSlug: 'deep-learning',
@@ -169,7 +169,7 @@ export const DL_MODULE: ModuleMeta = {
       ],
     },
     {
-      number: 60,
+      number: 62,
       slug: 'encoder-decoder',
       title: 'Encoder-Decoder Architecture',
       moduleSlug: 'deep-learning',
@@ -183,7 +183,7 @@ export const DL_MODULE: ModuleMeta = {
       ],
     },
     {
-      number: 61,
+      number: 63,
       slug: 'attention-mechanism',
       title: 'Attention Mechanism',
       moduleSlug: 'deep-learning',
@@ -197,7 +197,7 @@ export const DL_MODULE: ModuleMeta = {
       ],
     },
     {
-      number: 62,
+      number: 64,
       slug: 'transformers',
       title: 'Transformers',
       moduleSlug: 'deep-learning',
@@ -222,7 +222,7 @@ export const DL_MODULE: ModuleMeta = {
       ],
     },
     {
-      number: 63,
+      number: 65,
       slug: 'claude-code-ai-dev',
       title: 'Claude Code and AI-Assisted Development',
       moduleSlug: 'deep-learning',
@@ -240,7 +240,7 @@ export const DL_MODULE: ModuleMeta = {
       ],
     },
     {
-      number: 64,
+      number: 66,
       slug: 'role-play',
       title: 'Role Play',
       moduleSlug: 'deep-learning',

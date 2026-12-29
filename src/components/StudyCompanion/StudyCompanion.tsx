@@ -237,7 +237,7 @@ export const StudyCompanion: React.FC<StudyCompanionProps> = ({ lesson }) => {
           type="text"
           value={note}
           onChange={(e) => setNote(e.target.value)}
-          placeholder='Ask: "analogy", "formula", "mistake", "hint"...'
+          placeholder='Quick lesson lookup (e.g. "analogy", "formula", "hint")...'
           className="flex-1 rounded-xl border border-slate-200 dark:border-[#2a2f52] bg-white dark:bg-[#15182e] px-3 py-2 text-xs text-slate-900 dark:text-slate-100 placeholder:text-slate-400"
         />
         <button

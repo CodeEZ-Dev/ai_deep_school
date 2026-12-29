@@ -12,7 +12,7 @@ export const AGENTIC_AI_MODULE: ModuleMeta = {
   difficultyRange: 'Beginner → Advanced',
   sections: [
     {
-      number: 88,
+      number: 90,
       slug: 'agentic-intro-course',
       title: 'Introduction to the Course',
       moduleSlug: 'agentic-ai',
@@ -24,7 +24,7 @@ export const AGENTIC_AI_MODULE: ModuleMeta = {
       ],
     },
     {
-      number: 89,
+      number: 91,
       slug: 'agentic-pydantic-python',
       title: 'Getting Started with Pydantic in Python',
       moduleSlug: 'agentic-ai',
@@ -37,7 +37,7 @@ export const AGENTIC_AI_MODULE: ModuleMeta = {
       ],
     },
     {
-      number: 90,
+      number: 92,
       slug: 'langchain-hands-on',
       title: 'LangChain Hands On',
       moduleSlug: 'agentic-ai',
@@ -58,7 +58,7 @@ export const AGENTIC_AI_MODULE: ModuleMeta = {
       ],
     },
     {
-      number: 91,
+      number: 93,
       slug: 'openai-ollama-langsmith',
       title: 'Getting Started with OpenAI and Ollama',
       moduleSlug: 'agentic-ai',
@@ -73,7 +73,7 @@ export const AGENTIC_AI_MODULE: ModuleMeta = {
       ],
     },
     {
-      number: 92,
+      number: 94,
       slug: 'basic-llm-lcel',
       title: 'Building Basic LLM Application Using LCEL',
       moduleSlug: 'agentic-ai',
@@ -85,7 +85,7 @@ export const AGENTIC_AI_MODULE: ModuleMeta = {
       ],
     },
     {
-      number: 93,
+      number: 95,
       slug: 'agents-conversation-history',
       title: 'Building AI Agents with Conversation History',
       moduleSlug: 'agentic-ai',
@@ -98,7 +98,7 @@ export const AGENTIC_AI_MODULE: ModuleMeta = {
       ],
     },
     {
-      number: 94,
+      number: 96,
       slug: 'ai-agents-vs-agentic-ai',
       title: 'AI Agents vs Agentic AI',
       moduleSlug: 'agentic-ai',
@@ -109,7 +109,7 @@ export const AGENTIC_AI_MODULE: ModuleMeta = {
       ],
     },
     {
-      number: 95,
+      number: 97,
       slug: 'langchain-version-v1',
       title: 'Updated LangChain Version V1',
       moduleSlug: 'agentic-ai',
@@ -130,7 +130,7 @@ export const AGENTIC_AI_MODULE: ModuleMeta = {
       ],
     },
     {
-      number: 96,
+      number: 98,
       slug: 'getting-started-langgraph',
       title: 'Getting Started with LangGraph',
       moduleSlug: 'agentic-ai',
@@ -146,7 +146,7 @@ export const AGENTIC_AI_MODULE: ModuleMeta = {
       ],
     },
     {
-      number: 97,
+      number: 99,
       slug: 'langgraph-components',
       title: 'LangGraph Components',
       moduleSlug: 'agentic-ai',
@@ -168,7 +168,7 @@ export const AGENTIC_AI_MODULE: ModuleMeta = {
       ],
     },
     {
-      number: 98,
+      number: 100,
       slug: 'debugging-langgraph-langsmith',
       title: 'Debugging LangGraph with LangSmith',
       moduleSlug: 'agentic-ai',
@@ -178,7 +178,7 @@ export const AGENTIC_AI_MODULE: ModuleMeta = {
       ],
     },
     {
-      number: 99,
+      number: 101,
       slug: 'langgraph-workflows',
       title: 'Different Workflows in LangGraph',
       moduleSlug: 'agentic-ai',
@@ -194,7 +194,7 @@ export const AGENTIC_AI_MODULE: ModuleMeta = {
       ],
     },
     {
-      number: 100,
+      number: 102,
       slug: 'langgraph-hitl',
       title: 'Human in the Loop in LangGraph',
       moduleSlug: 'agentic-ai',
@@ -207,7 +207,7 @@ export const AGENTIC_AI_MODULE: ModuleMeta = {
       ],
     },
     {
-      number: 101,
+      number: 103,
       slug: 'rag-with-langgraph',
       title: 'RAG with LangGraph',
       moduleSlug: 'agentic-ai',
@@ -223,7 +223,7 @@ export const AGENTIC_AI_MODULE: ModuleMeta = {
       ],
     },
     {
-      number: 102,
+      number: 104,
       slug: 'vectorless-rag',
       title: 'Vectorless RAG',
       moduleSlug: 'agentic-ai',
@@ -234,7 +234,7 @@ export const AGENTIC_AI_MODULE: ModuleMeta = {
       ],
     },
     {
-      number: 103,
+      number: 105,
       slug: 'agentic-guardrails',
       title: 'Guardrails',
       moduleSlug: 'agentic-ai',
@@ -244,7 +244,7 @@ export const AGENTIC_AI_MODULE: ModuleMeta = {
       ],
     },
     {
-      number: 104,
+      number: 106,
       slug: 'llm-gateways',
       title: 'LLM Gateways',
       moduleSlug: 'agentic-ai',
@@ -254,7 +254,7 @@ export const AGENTIC_AI_MODULE: ModuleMeta = {
       ],
     },
     {
-      number: 105,
+      number: 107,
       slug: 'e2e-agentic-langgraph',
       title: 'End-to-End Agentic AI Projects with LangGraph',
       moduleSlug: 'agentic-ai',
@@ -273,7 +273,7 @@ export const AGENTIC_AI_MODULE: ModuleMeta = {
       ],
     },
     {
-      number: 106,
+      number: 108,
       slug: 'e2e-agentic-web-search',
       title: 'End-to-End Agentic Chatbot with Web Search',
       moduleSlug: 'agentic-ai',
@@ -286,7 +286,7 @@ export const AGENTIC_AI_MODULE: ModuleMeta = {
       ],
     },
     {
-      number: 107,
+      number: 109,
       slug: 'ai-news-summarizer-project',
       title: 'AI News Summarizer End-to-End Project',
       moduleSlug: 'agentic-ai',
@@ -302,7 +302,7 @@ export const AGENTIC_AI_MODULE: ModuleMeta = {
       ],
     },
     {
-      number: 108,
+      number: 110,
       slug: 'e2e-blog-generation-app',
       title: 'End-to-End Blog Generation Agentic AI App',
       moduleSlug: 'agentic-ai',
@@ -321,7 +321,7 @@ export const AGENTIC_AI_MODULE: ModuleMeta = {
       ],
     },
     {
-      number: 109,
+      number: 111,
       slug: 'deep-agents-langchain',
       title: 'Building Deep Agents with LangChain',
       moduleSlug: 'agentic-ai',

@@ -10,6 +10,7 @@ import { ProjectsPage } from '../pages/Projects/ProjectsPage';
 import { PracticePage } from '../pages/Practice/PracticePage';
 import { InterviewsPage } from '../pages/Interviews/InterviewsPage';
 import { DashboardPage } from '../pages/Dashboard/DashboardPage';
+import { GlossaryPage } from '../pages/Glossary/GlossaryPage';
 
 const basename = import.meta.env.BASE_URL.replace(/\/$/, '') || '/';
 
@@ -24,9 +25,12 @@ export const AppRouter: React.FC = () => {
           <Route path="/projects/*" element={<ProjectsPage />} />
           <Route path="/practice/*" element={<PracticePage />} />
           <Route path="/interviews/*" element={<InterviewsPage />} />
+          <Route path="/glossary/*" element={<GlossaryPage />} />
           <Route path="/dashboard/*" element={<DashboardPage />} />
 
           {/* Module overviews */}
+          <Route path="/start-here" element={<ModuleOverviewPage moduleSlug="start-here" />} />
+          <Route path="/start-here/" element={<ModuleOverviewPage moduleSlug="start-here" />} />
           <Route path="/python" element={<ModuleOverviewPage moduleSlug="python" />} />
           <Route path="/python/" element={<ModuleOverviewPage moduleSlug="python" />} />
           <Route path="/statistics" element={<ModuleOverviewPage moduleSlug="statistics" />} />

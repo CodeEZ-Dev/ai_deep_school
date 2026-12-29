@@ -1,4 +1,5 @@
 import type { ModuleMeta, ModuleSlug, SubtopicMeta, SyllabusSection } from '../types/curriculum';
+import { START_HERE_MODULE } from './syllabus/startHere';
 import { PYTHON_MODULE } from './syllabus/python';
 import { STATS_MODULE } from './syllabus/stats';
 import { ML_MODULE } from './syllabus/ml';
@@ -12,6 +13,7 @@ import { MCP_MODULE } from './syllabus/mcp';
 import { LLM_FINETUNE_MODULE } from './syllabus/llmFinetune';
 
 export const MODULES: ModuleMeta[] = [
+  START_HERE_MODULE,
   PYTHON_MODULE,
   STATS_MODULE,
   ML_MODULE,
@@ -109,6 +111,14 @@ export const MODULE_ACCENT_STYLES: Record<
   ModuleSlug,
   { badge: string; text: string; bg: string; border: string; dot: string; gradient: string }
 > = {
+  'start-here': {
+    badge: 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300 border border-emerald-200/70 dark:border-emerald-800/70',
+    text: 'text-emerald-600 dark:text-emerald-400',
+    bg: 'bg-emerald-50 dark:bg-emerald-950/40',
+    border: 'border-emerald-200 dark:border-emerald-800/60',
+    dot: 'bg-emerald-500',
+    gradient: 'from-emerald-500 via-teal-500 to-cyan-500',
+  },
   python: {
     badge: 'bg-blue-50 text-blue-700 dark:bg-blue-950/60 dark:text-blue-300 border border-blue-200/70 dark:border-blue-800/70',
     text: 'text-blue-600 dark:text-blue-400',

@@ -36,6 +36,7 @@ import { useAcademy } from '../../hooks/useProgress';
 import type { ModuleSlug } from '../../types/curriculum';
 
 const MODULE_ICONS: Record<string, React.FC<{ className?: string }>> = {
+  Compass,
   Code2,
   Sigma,
   BrainCircuit,
@@ -58,6 +59,13 @@ const MODULE_BANNERS: Record<
     rating: string;
   }
 > = {
+  'start-here': {
+    banner: 'from-emerald-500 via-teal-500 to-cyan-500',
+    pastel: 'bg-[#e6fbf5] text-slate-900',
+    tags: ['Zero Code', 'Study Plan', 'APIs', 'Errors'],
+    hours: '2 hrs',
+    rating: '5.0',
+  },
   python: {
     banner: 'from-blue-600 via-indigo-600 to-cyan-500',
     pastel: 'bg-[#eef1ff] text-slate-900',
@@ -206,15 +214,15 @@ export const HomePage: React.FC = () => {
               </p>
             </div>
             <div className="flex flex-wrap items-center gap-3 shrink-0">
-              <Link to="/python/variables/" className="btn-primary px-5 py-3">
-                Open Split IDE Lesson
+              <Link to="/start-here/what-is-ai-ml-llm/" className="btn-primary px-5 py-3">
+                Start from Zero
                 <ArrowRight className="h-4 w-4" />
               </Link>
               <Link
-                to="/dashboard/"
+                to="/glossary/"
                 className="inline-flex items-center gap-2 rounded-xl border border-white/20 bg-white/5 hover:bg-white/10 px-5 py-3 text-sm font-semibold text-white transition"
               >
-                My Dashboard
+                AI Glossary
               </Link>
             </div>
           </div>

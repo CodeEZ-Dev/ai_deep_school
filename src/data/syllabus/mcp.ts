@@ -12,7 +12,7 @@ export const MCP_MODULE: ModuleMeta = {
   difficultyRange: 'Beginner → Advanced',
   sections: [
     {
-      number: 110,
+      number: 112,
       slug: 'mcp-fundamentals-architecture',
       title: 'MCP Fundamentals & Architecture',
       moduleSlug: 'mcp',
@@ -25,7 +25,7 @@ export const MCP_MODULE: ModuleMeta = {
       ],
     },
     {
-      number: 111,
+      number: 113,
       slug: 'mcp-transports-lifecycle',
       title: 'MCP Transports & Lifecycle',
       moduleSlug: 'mcp',
@@ -37,7 +37,7 @@ export const MCP_MODULE: ModuleMeta = {
       ],
     },
     {
-      number: 112,
+      number: 114,
       slug: 'mcp-clients-ides-ecosystem',
       title: 'Clients, IDEs & MCP Ecosystem',
       moduleSlug: 'mcp',
@@ -50,7 +50,7 @@ export const MCP_MODULE: ModuleMeta = {
       ],
     },
     {
-      number: 113,
+      number: 115,
       slug: 'mcp-servers-python-langchain',
       title: 'Building MCP Servers & Clients in Python',
       moduleSlug: 'mcp',
@@ -63,7 +63,7 @@ export const MCP_MODULE: ModuleMeta = {
       ],
     },
     {
-      number: 114,
+      number: 116,
       slug: 'mcp-security-production',
       title: 'Production MCP Security & Deployment',
       moduleSlug: 'mcp',
@@ -75,7 +75,7 @@ export const MCP_MODULE: ModuleMeta = {
       ],
     },
     {
-      number: 115,
+      number: 117,
       slug: 'mcp-workflows-capstone',
       title: 'MCP with Agentic Workflows & Capstone',
       moduleSlug: 'mcp',

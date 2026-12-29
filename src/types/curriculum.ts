@@ -1,6 +1,7 @@
 export type DifficultyLevel = 'Beginner' | 'Intermediate' | 'Advanced';
 
 export type ModuleSlug =
+  | 'start-here'
   | 'python'
   | 'statistics'
   | 'machine-learning'
@@ -153,6 +154,7 @@ export interface CodeExample {
   externalPackagesNote?: string;
   filename?: string;
   runnableInBrowser?: boolean;
+  tests?: string;
 }
 
 export interface WorkedExample {

@@ -1,0 +1,458 @@
+import type { LessonContent } from '../../types/curriculum';
+import { defineLesson } from './lessonHelpers';
+
+export const START_HERE_CORE_LESSONS: Record<string, LessonContent> = {
+  'start-here/what-is-ai-ml-llm': defineLesson({
+    slug: 'what-is-ai-ml-llm',
+    moduleSlug: 'start-here',
+    sectionNumber: 1,
+    sectionSlug: 'zero-to-ai-orientation',
+    title: 'What Are AI, ML, Data Science & LLMs?',
+    subtitle: 'Clear up the four biggest buzzwords in 5 minutes — zero code, zero math.',
+    difficulty: 'Beginner',
+    readTimeMinutes: 6,
+    keywords: ['AI', 'ML', 'Data Science', 'Deep Learning', 'LLM'],
+    objectives: [
+      'Separate AI, Machine Learning, Deep Learning, Data Science, and LLMs cleanly.',
+      'Give one real-world app example for each term.',
+      'Know the exact order to learn them from scratch.',
+    ],
+    introduction:
+      '**Artificial Intelligence (AI)** is the broad umbrella of computers doing tasks that normally need human judgment (reading, seeing, deciding, writing). Inside AI sits **Machine Learning (ML)** — teaching computers by showing examples instead of writing fixed rules. Inside ML sits **Deep Learning (DL)** — using multi-layer neural networks. And **LLMs (Large Language Models)** like ChatGPT, Claude, and Gemini are giant Deep Learning models trained to read and generate text.',
+    simpleExplanation:
+      'Think of Russian nesting dolls: **AI** is the biggest doll → inside it is **ML** (learning from examples) → inside ML is **Deep Learning** (brain-inspired layers) → inside DL are **LLMs** (text/code/chat experts). **Data Science** sits beside all of them: cleaning data, finding insights, and measuring whether anything actually works!',
+    whyImportant:
+      'When news articles and job posts mix these five words together, beginners feel confused before day one. Knowing how they nest immediately makes the entire 11-module roadmap click.',
+    whyBullets: [
+      'Zero jargon panic: Every buzzword snaps into one simple diagram.',
+      'Smarter learning order: You start with Python + simple data before touching LLMs.',
+      'Better career clarity: Easily tell Data Analyst vs ML Engineer vs AI Engineer apart.',
+    ],
+    analogy:
+      'Cooking school: **AI** is running a smart kitchen. **ML** is tasting 1,000 dishes to learn what customers love. **Deep Learning** is a master chef team. **Data Science** is checking the grocery budget, waste, and customer ratings.',
+    realWorldApplications: [
+      'AI (Rule-based): Traffic lights or chess engines following explicit logic.',
+      'ML (Tabular): Bank fraud alerts and Netflix viewing recommendations.',
+      'Deep Learning: Face unlock, X-ray scan detection, voice transcription.',
+      'LLMs: Writing assistants, coding copilots, PDF Q&A chatbots.',
+    ],
+    conceptualSteps: [
+      { title: 'Traditional Programming', detail: 'You write explicit `if/else` rules + data → computer produces answers.' },
+      { title: 'Machine Learning', detail: 'You give data + correct answers → computer learns the rules automatically!' },
+      { title: 'Deep Learning', detail: 'Multi-layer neural networks learn rich patterns from raw images, audio, and text.' },
+      { title: 'LLMs & Agents', detail: 'Giant pretrained text models that answer questions, call APIs, and complete workflows.' },
+    ],
+    mathIntuition: 'Zero math required here! Just remember the difference: *Rules in → ML learns rules from examples.*',
+    workedExamples: [
+      {
+        title: 'Sorting Spam Emails — 3 Approaches',
+        problem: 'How would Traditional Code, ML, and an LLM catch spam emails?',
+        steps: [
+          'Traditional: `if "FREE MONEY" in email: mark spam` (breaks when scammers spell `FR33`).',
+          'ML: Train on 50,000 real/spam emails so it learns subtle word frequencies automatically.',
+          'LLM: Read intent and context like a human even on brand-new phishing tricks.',
+        ],
+        result: 'Pick the simplest tool that solves the job reliably and cheaply!',
+      },
+    ],
+    hasCodeExample: false,
+    codeExample: { title: '', code: '', lineByLine: [], expectedOutput: '', outputExplanation: '' },
+    diagram: { kind: 'ml-overview', title: 'How AI, ML, Deep Learning & Data Science Fit Together', caption: 'Every concept builds progressively — start with Python & Data, then ML, then Deep Learning & LLMs.' },
+    advantages: ['Crystal-clear mental map from day one.', 'Prevents jumping into advanced LLM tools without Python fundamentals.'],
+    disadvantages: ['These terms overlap slightly in real job titles — always read the actual skills listed.'],
+    whenToUse: ['Explaining AI concepts clearly to friends, classmates, managers, or interviewers.'],
+    whenNotToUse: ['Never use an expensive LLM when a simple 3-line Python rule works 100% of the time.'],
+    comparisons: [
+      { concept: 'Data Science vs ML Engineering', thisTopic: 'Data Science uncovers insights, runs stats/EDA, and answers business questions.', relatedTopic: 'ML Engineering builds, ships, monitors, and scales predictive models in production.', whenToPrefer: 'Pick Data Science to love stories & analytics; pick ML/AI Engineering to love building software systems.' },
+    ],
+    commonMistakes: [
+      { mistake: 'Thinking you need to learn ChatGPT/LangGraph before learning basic Python variables and lists.', fix: 'Every AI app is still 80% normal Python, data cleaning, and APIs — build foundations first!' },
+    ],
+    bestPractices: ['Bookmark the AI Glossary page whenever you hit an unfamiliar word.', 'Spend 20% reading and 80% typing/modifying tiny examples.'],
+    exercises: [
+      { title: 'Classify 3 Everyday Apps', prompt: 'Label each as Traditional Rules, ML, or LLM: (a) Calculator app, (b) Spam filter, (c) ChatGPT.', hint: 'Does it follow fixed math, learn patterns from labeled rows, or generate language?', solutionExplanation: 'Calculator = Rules; Spam filter = ML; ChatGPT = LLM.' },
+      { title: 'Spot the Nesting', prompt: 'Is every LLM a Machine Learning model? Is every ML model an LLM?', hint: 'Remember the nesting dolls!', solutionExplanation: 'Yes, every LLM is ML. No — Decision Trees and Linear Regression are ML but not LLMs.' },
+      { title: 'Pick Your First Milestone', prompt: 'Write down one small project you want to build in 30 days (e.g. budget tracker, CSV analyzer, quiz bot).', hint: 'Keep it tiny and fun!', solutionExplanation: 'Clear goals keep self-learners motivated far longer than abstract reading.' },
+    ],
+    homework: [
+      { level: 'Beginner', tasks: [{ question: 'Explain AI vs ML to a 12-year-old in two sentences.', hint: 'Rules vs learning from examples.', answer: 'AI makes computers seem smart. ML is one way to do it: instead of typing rules, we show lots of examples so the computer spots the pattern itself.' }] },
+      { level: 'Intermediate', tasks: [{ question: 'Give one problem where traditional code beats ML.', hint: 'Tax calculation or sorting numbers.', answer: 'Calculating exact bank interest or sorting IDs — deterministic rules are 100% accurate, instant, and free.' }] },
+      { level: 'Advanced', tasks: [{ question: 'Map one real business product (like Spotify) across Data Science, ML, and GenAI.', hint: 'Analytics, playlists, DJ.', answer: 'Data Science tracks listening drop-off; ML recommends songs; GenAI writes conversational DJ intros.' }] },
+    ],
+    fillInBlanks: [
+      { sentence: 'In _____, computers learn patterns automatically from examples instead of fixed rules.', answer: 'Machine Learning', hint: 'Two words.' },
+      { sentence: 'An _____ is a large Deep Learning model trained to read and generate text.', answer: 'LLM', hint: 'Three letters.' },
+    ],
+    mcqs: [
+      { question: 'Which term is the broadest umbrella covering the others?', options: ['LLM', 'Deep Learning', 'Artificial Intelligence (AI)', 'Linear Regression'], correctIndex: 2, explanation: 'ML sits inside AI; DL sits inside ML; LLMs sit inside DL.' },
+      { question: 'What makes Machine Learning different from traditional programming?', options: ['ML uses no electricity', 'ML learns patterns from data + answers instead of hand-written rules', 'ML forbids Python', 'ML only handles images'], correctIndex: 1, explanation: 'Traditional: rules + data → answers. ML: data + answers → learned rules.' },
+      { question: 'Which task is best solved with plain traditional code instead of an LLM?', options: ['Summarizing a 10-page essay', 'Computing exact invoice sales tax', 'Drafting a friendly reply', 'Translating idioms'], correctIndex: 1, explanation: 'Exact arithmetic should always be deterministic code.' },
+      { question: 'Which discipline focuses heavily on cleaning data, statistics, and communicating insights?', options: ['Data Science', 'Compiler Design', 'BIOS Firmware', 'Hardware Layout'], correctIndex: 0, explanation: 'Data Science pairs stats, EDA, and visualization with business questions.' },
+      { question: 'What is the smartest starting order for a complete beginner?', options: ['Jump straight to Transformers', 'Python basics → Data & Stats → ML → Deep Learning & LLMs', 'Skip Python entirely', 'Memorize research papers first'], correctIndex: 1, explanation: 'Each layer builds naturally on the previous one.' },
+    ],
+    interviewQuestions: [
+      { question: 'How do you explain AI vs ML vs Deep Learning in 20 seconds?', answer: 'AI is the broad goal of smart software. ML achieves it by learning patterns from data. Deep Learning is a subset of ML using multi-layer neural networks, which powers modern vision, audio, and LLMs.', tip: 'Short, crisp, confident!' },
+      { question: 'When should a team NOT use an LLM?', answer: 'When deterministic logic, SQL, or a cheap small tabular ML model hits higher accuracy at a fraction of the cost and latency with zero hallucination risk.', tip: 'Shows mature engineering judgment.' },
+      { question: 'How does Data Science complement ML Engineering?', answer: 'Data Science frames the right metric, cleans messy data, and validates real impact via stats/A/B tests; ML Engineering turns winning models into reliable, monitored software APIs.', tip: 'Great cross-functional insight.' },
+    ],
+    summary: ['AI ⊃ ML ⊃ Deep Learning ⊃ LLMs.', 'ML learns patterns from examples; traditional code follows fixed rules.', 'Start with Python + Stats foundations before touching LLMs.'],
+  }),
+
+  'start-here/how-to-self-learn-ai': defineLesson({
+    slug: 'how-to-self-learn-ai',
+    moduleSlug: 'start-here',
+    sectionNumber: 1,
+    sectionSlug: 'zero-to-ai-orientation',
+    title: 'How to Self-Learn AI on This Site',
+    subtitle: 'A calm, sustainable 30–60 minute daily study routine — no burnout, no tutorial hell.',
+    difficulty: 'Beginner',
+    readTimeMinutes: 5,
+    keywords: ['study plan', 'self-learning', 'habits', 'roadmap'],
+    objectives: ['Follow a practical daily 30-minute learning loop.', 'Know which modules are Core vs Optional on Pass 1.', 'Avoid "tutorial hell" by building tiny projects early.'],
+    introduction: 'Most beginners quit AI not because it is too hard, but because they try to read **everything at once** — jumping randomly from Python to Transformers to LangGraph in one week. Here is the exact calm path to stay consistent and actually build things.',
+    simpleExplanation: 'Treat AI like learning guitar: 30 minutes of active practice every day beats 6 hours of passive watching on Sunday.',
+    whyImportant: 'Self-learning succeeds with structure. Following **Core** lessons first cuts overwhelm by 70% while getting you job-ready faster.',
+    analogy: 'Climbing stairs instead of staring at the rooftop: take one step, lock it in with a tiny exercise, mark it complete, and move on.',
+    realWorldApplications: ['Working professionals learning 30 min before work.', 'Students prepping one module per semester.', 'Career switchers following the 6 curated Learning Paths.'],
+    conceptualSteps: [
+      { title: 'Pass 1: Learn the Concept (10 min)', detail: 'Read Definition, Analogy, and Visual Architecture — skip collapsible deep dives on your first pass!' },
+      { title: 'Pass 2: Touch the Code (12 min)', detail: 'Change at least two numbers/strings in the Python playground, predict the output, then click Run.' },
+      { title: 'Pass 3: Test Yourself (5 min)', detail: 'Answer the MCQs honestly and explain the topic aloud in one simple sentence.' },
+      { title: 'Mark Complete & Keep Streak (3 min)', detail: 'Click Mark Completed — small daily checkmarks build unstoppable momentum.' },
+    ],
+    mathIntuition: '1% better daily compounds: `1.01^90 ≈ 2.45×` stronger skills in just 90 short sessions.',
+    workedExamples: [{ title: 'Your First 4 Weeks', problem: 'What should a zero-background learner do in Weeks 1–4?', steps: ['Week 1: Start Here + Python variables, loops, lists, dicts.', 'Week 2: Python functions, practice problems, files, errors.', 'Week 3: Math/Stats basics + NumPy/Pandas mini-EDA.', 'Week 4: First ML model (Linear Regression) + tiny portfolio script!'], result: 'One real working project in your very first month.' }],
+    hasCodeExample: false,
+    codeExample: { title: '', code: '', lineByLine: [], expectedOutput: '', outputExplanation: '' },
+    diagram: { kind: 'interview-roleplay', title: 'The 30-Minute Daily Self-Learning Loop', caption: 'Read core concept → Modify code → Quiz yourself → Mark complete & repeat tomorrow.' },
+    advantages: ['Eliminates overwhelm and random topic hopping.', 'Works cleanly alongside school, college, or a full-time job.'],
+    disadvantages: ['Requires resisting the urge to binge 10 pages without coding a single line.'],
+    whenToUse: ['Every single study session across the entire academy.'],
+    whenNotToUse: ['Never skip trying code just because reading it "looks easy".'],
+    comparisons: [{ concept: 'Passive Reading vs Active Recall', thisTopic: 'Predicting outputs, fixing tiny bugs, answering MCQs from memory.', relatedTopic: 'Scrolling 20 pages passively and nodding along.', whenToPrefer: 'Active recall builds 3× stronger long-term memory.' }],
+    commonMistakes: [{ mistake: 'Trying to memorize every Pandas or scikit-learn method name.', fix: 'Memorize *concepts* — even senior engineers look up exact syntax every single day!' }],
+    bestPractices: ['Pick ONE active Learning Path inside the Learning Paths page.', 'Write a 2-line note of what you built at the end of each week.'],
+    exercises: [
+      { title: 'Pick Your Active Path', prompt: 'Open Learning Paths and click "Set as Active" on **Absolute Beginner to Data Analyst**.', hint: 'Saved automatically in your browser.', solutionExplanation: 'Focuses your dashboard on the exact right next lesson.' },
+      { title: 'Schedule 30 Minutes', prompt: 'Choose one fixed daily slot (morning coffee, lunch, or after dinner).', hint: 'Small habits stick best.', solutionExplanation: 'Consistency beats intensity every time.' },
+      { title: 'Bookmark the Glossary', prompt: 'Open the **AI Glossary** from the sidebar whenever a word feels fuzzy.', hint: 'No shame in looking up terms!', solutionExplanation: 'Vocabulary grows rapidly with repetition.' },
+    ],
+    homework: [
+      { level: 'Beginner', tasks: [{ question: 'Write down your 4-step daily study loop.', hint: 'Read, Code, Quiz, Complete.', answer: '1) Read core concept, 2) Edit & run code, 3) Test recall with MCQs, 4) Mark complete.' }] },
+      { level: 'Intermediate', tasks: [{ question: 'What is "tutorial hell" and how do you escape it?', hint: 'Build something tiny without copying.', answer: 'Watching/reading endlessly without building independently. Escape by modifying examples and building tiny original scripts every week.' }] },
+      { level: 'Advanced', tasks: [{ question: 'Design a 12-week personal syllabus targeting your specific dream role.', hint: 'Mix theory 40% + projects 60%.', answer: 'Combine Python + Stats + ML core weeks with 2–3 deployed portfolio projects explained clearly on GitHub.' }] },
+    ],
+    fillInBlanks: [
+      { sentence: 'Spending 80% of study time typing and tweaking code avoids _____ hell.', answer: 'tutorial', hint: 'Endless passive watching.' },
+      { sentence: 'Testing yourself from memory after reading is called active _____.', answer: 'recall', hint: 'Starts with r.' },
+    ],
+    mcqs: [
+      { question: 'Which study habit creates the strongest real skill?', options: ['Reading 20 lessons with zero coding', '30 minutes daily mixing reading, editing code & quick quizzes', 'Cramming 8 hours once a month', 'Memorizing library syntax by heart'], correctIndex: 1, explanation: 'Daily active practice compounds far better than passive cramming.' },
+      { question: 'What should beginners do with collapsible deep-dive sections on Pass 1?', options: ['Panic and quit', 'Skip until they finish the core idea, revisit later', 'Memorize every word first', 'Ignore Python completely'], correctIndex: 1, explanation: 'Build the scaffold first, add depth on Pass 2.' },
+      { question: 'Do professional AI engineers look up exact function arguments?', options: ['Never', 'Yes, literally every day', 'Only on Fridays', 'Only interns'], correctIndex: 1, explanation: 'Understanding *what* to do matters far more than memorizing syntax.' },
+      { question: 'Best cure for "tutorial hell"?', options: ['Watch two more playlists', 'Modify examples and build small projects from scratch', 'Only read slides', 'Avoid errors'], correctIndex: 1, explanation: 'Real learning happens when solving small bugs yourself.' },
+      { question: 'How many minutes is enough to build real momentum daily?', options: ['30 minutes consistently', '6 hours minimum', '12 hours', 'Zero'], correctIndex: 0, explanation: 'Consistency wins every single time.' },
+    ],
+    interviewQuestions: [
+      { question: 'How do you keep up with fast-moving AI tools without burning out?', answer: 'Double down on timeless fundamentals (Python, probability, linear algebra, evaluation, system design) and pick up new frameworks on demand when building a real project.', tip: 'Hiring managers love grounded answers.' },
+      { question: 'What makes a beginner portfolio project stand out?', answer: 'A clean problem statement, honest baseline vs improved metric, clean reproducible code on GitHub, and a clear explanation of limitations.', tip: 'Even a tiny clean project beats a copied giant repo.' },
+      { question: 'How do you debug learning blocks on hard math topics?', answer: 'Step down one level: visualize with numbers in Python first, build intuition, then read the formula symbols one by one.', tip: 'Practical, repeatable learning strategy.' },
+    ],
+    summary: ['30 active minutes daily beats weekend cramming.', 'Learn Core first; expand collapsed Deep Dives on Pass 2.', 'Build tiny original scripts early to escape tutorial hell.'],
+  }),
+
+  'start-here/files-terminal-apis-json': defineLesson({
+    slug: 'files-terminal-apis-json',
+    moduleSlug: 'start-here',
+    sectionNumber: 1,
+    sectionSlug: 'zero-to-ai-orientation',
+    title: 'Files, Terminal, APIs & JSON Basics',
+    subtitle: 'Four everyday software concepts demystified in plain English before you start coding.',
+    difficulty: 'Beginner',
+    readTimeMinutes: 8,
+    keywords: ['files', 'terminal', 'CLI', 'API', 'JSON'],
+    objectives: ['Navigate folders mentally using file paths (`/` vs `..`).', 'Understand what the Terminal is (just texting commands to your computer).', 'Explain APIs and JSON using one unforgettable restaurant analogy.'],
+    introduction: 'Modern AI tutorials casually say *"open your terminal, run `pip install`, check the JSON response from the API, and save it to `./data/users.csv`."* If nobody ever explained those four words clearly, they feel intimidating — yet each one is super simple!',
+    simpleExplanation: 'A **file path** is an address to a file inside folders. The **Terminal** is a chat box where you type short commands to your computer. An **API** is a waiter carrying requests between your app and another server. **JSON** is the neat labeled note format (`{"name": "Aarav"}`) they hand back and forth.',
+    whyImportant: 'Every Python script, dataset loader, Flask app, OpenAI call, and MCP server relies on these four ideas constantly.',
+    analogy: 'Restaurant: **You** = Python program · **Menu/Waiter** = API · **Order slip** = JSON · **Kitchen** = AI model server (like OpenAI or your backend).',
+    realWorldApplications: ['Loading `data/sales.csv` cleanly without `FileNotFoundError`.', 'Running `python app.py` or `pip install pandas` in the terminal.', 'Sending prompts to an LLM API and reading the JSON reply.'],
+    conceptualSteps: [
+      { title: 'File Paths', detail: '`./data/scores.csv` means: start in current folder (`.`), go into `data`, open `scores.csv`. `..` means go up one folder!' },
+      { title: 'Terminal (Command Line)', detail: '3 commands cover 90% of day one: `pwd` (where am I?), `ls` (what files are here?), `cd folder` (move into folder).' },
+      { title: 'API (Application Programming Interface)', detail: 'A polite, structured doorway letting two programs exchange data safely without sharing source code.' },
+      { title: 'JSON (JavaScript Object Notation)', detail: 'Key-value text format that looks almost identical to a Python dictionary!' },
+    ],
+    mathIntuition: 'Conceptual software foundations — zero equations needed.',
+    workedExamples: [{ title: 'A Real LLM API JSON Message', problem: 'What does an AI chat message look like on the wire?', steps: ['`{"role": "user", "content": "Explain gravity simply."}`', 'Keys are quoted strings (`"role"`, `"content"`).', 'Values hold the data (`"user"`, `"Explain..."`).'], result: 'Python’s built-in `json` module converts this straight into a Python dict!' }],
+    hasCodeExample: false,
+    codeExample: { title: '', code: '', lineByLine: [], expectedOutput: '', outputExplanation: '' },
+    diagram: { kind: 'tool-calling', title: 'How Apps, APIs & JSON Communicate', caption: 'Your Python code sends a structured JSON request through an API doorway and receives structured JSON back.' },
+    advantages: ['Makes every future Python, Flask, OpenAI, and MCP lesson effortless to read.'],
+    disadvantages: ['Windows uses `\\` backslashes while macOS/Linux use `/` — Python’s `pathlib.Path` handles both automatically.'],
+    whenToUse: ['Whenever installing packages, loading local CSVs, or calling web services.'],
+    whenNotToUse: ['You never need to memorize 100 terminal flags — start with 3–5 basics!'],
+    comparisons: [{ concept: 'GUI vs Terminal', thisTopic: 'Text commands — fast, scriptable, repeatable on servers.', relatedTopic: 'Point-and-click windows — visual and familiar.', whenToPrefer: 'Use both: VS Code GUI to edit code, terminal to run Python & Git.' }],
+    commonMistakes: [{ mistake: 'Saving a JSON string with single quotes `{\'a\': 1}`', fix: 'Valid JSON strictly requires **double quotes** `{"a": 1}`!' }],
+    bestPractices: ['Always check `pwd` before running a script that reads local files.', 'Use `pathlib` in Python instead of gluing path strings manually.'],
+    exercises: [
+      { title: 'Read a Relative Path', prompt: 'What does `../datasets/iris.csv` mean?', hint: '`..` means parent folder.', solutionExplanation: 'Go up one folder from where you are, enter `datasets`, open `iris.csv`.' },
+      { title: 'Fix Broken JSON', prompt: 'Spot the error in `{\'name\': \'Sara\', \'score\': 95}`.', hint: 'Look at quote marks.', solutionExplanation: 'JSON requires double quotes: `{"name": "Sara", "score": 95}`.' },
+      { title: 'Map the Waiter Analogy', prompt: 'In a weather app checking live temperature, which part is the API?', hint: 'The middle messenger.', solutionExplanation: 'The weather server endpoint your phone requests data from.' },
+    ],
+    homework: [
+      { level: 'Beginner', tasks: [{ question: 'Write the 3 basic terminal commands to check your folder, list files, and enter a subfolder.', hint: 'p, l, c.', answer: '`pwd`, `ls`, `cd subfolder`.' }] },
+      { level: 'Intermediate', tasks: [{ question: 'Give two differences between JSON and a Python dictionary.', hint: 'Quotes and booleans.', answer: 'JSON requires double quotes and lowercase `true`/`false`/`null`, whereas Python uses single or double quotes and `True`/`False`/`None`.' }] },
+      { level: 'Advanced', tasks: [{ question: 'Explain HTTP status codes 200, 401, 404, and 429 when calling an AI API.', hint: 'OK, Auth, Missing, Rate limit.', answer: '200 OK, 401 Unauthorized (bad API key), 404 Not Found, 429 Too Many Requests (slow down/retry).' }] },
+    ],
+    fillInBlanks: [
+      { sentence: 'Valid JSON strictly requires _____ quotes around keys and string values.', answer: 'double', hint: 'Not single quotes!' },
+      { sentence: 'An _____ lets two software applications talk to each other cleanly.', answer: 'API', hint: 'Waiter analogy.' },
+    ],
+    mcqs: [
+      { question: 'Which is valid JSON?', options: ["{'a': True}", '{"a": true}', '{a: 1}', '{"a": None}'], correctIndex: 1, explanation: 'Double quotes and lowercase `true`.' },
+      { question: 'What does `..` mean inside a file path?', options: ['Delete file', 'Go up one parent folder', 'Download from web', 'Run Python'], correctIndex: 1, explanation: '`.` = current folder, `..` = parent folder.' },
+      { question: 'In the restaurant analogy, what is the API?', options: ['The food', 'The waiter carrying orders and responses', 'The chair', 'The receipt printer'], correctIndex: 1, explanation: 'Clean contract between client and server.' },
+      { question: 'HTTP status code meaning "bad or missing API key":', options: ['200', '401', '301', '204'], correctIndex: 1, explanation: '401 Unauthorized.' },
+      { question: 'Which terminal command shows what folder you are currently inside?', options: ['pwd', 'rm', 'cat', 'pip'], correctIndex: 0, explanation: 'Print Working Directory.' },
+    ],
+    interviewQuestions: [
+      { question: 'What happens under the hood when Python calls an LLM API?', answer: 'It sends an authenticated HTTPS POST request with a JSON payload (model, messages, parameters) and receives a JSON response containing generated text and token usage.', tip: 'Clear and complete.' },
+      { question: 'Why is `pathlib.Path` preferred over raw string concatenation?', answer: 'It handles OS slash differences (`/` vs `\\`) automatically and avoids subtle trailing-slash bugs.', tip: 'Shows practical Python hygiene.' },
+      { question: 'How do you handle a `429 Rate Limit` response safely?', answer: 'Retry with exponential backoff plus jitter and respect `Retry-After` headers rather than hammering the endpoint in a tight loop.', tip: 'Production API reliability essential.' },
+    ],
+    summary: ['File paths are folder addresses; use `pathlib`.', 'Terminal = text commands (`pwd`, `ls`, `cd`).', 'APIs pass data cleanly using double-quoted JSON.'],
+  }),
+
+  'start-here/reading-python-errors': defineLesson({
+    slug: 'reading-python-errors',
+    moduleSlug: 'start-here',
+    sectionNumber: 1,
+    sectionSlug: 'zero-to-ai-orientation',
+    title: 'How to Read Error Messages Without Panic',
+    subtitle: 'Red error text is NOT failure — Python is literally telling you the exact line and fix!',
+    difficulty: 'Beginner',
+    readTimeMinutes: 7,
+    keywords: ['debugging', 'traceback', 'SyntaxError', 'NameError', 'TypeError'],
+    objectives: ['Read Python tracebacks **bottom-up** in 10 seconds.', 'Recognize the top 5 beginner errors immediately.', 'Run a tiny intentionally buggy snippet and fix it live.'],
+    introduction: 'Every programmer on Earth sees errors **hundreds of times a week**. The only difference between beginners and pros is how fast they read the **very bottom line** of the red traceback!',
+    simpleExplanation: 'Python tracebacks read like a detective report: ignore the scary top lines for a second, jump straight to the **LAST line** to learn *what* broke, then look at the **line number** right above it to see *where* it broke.',
+    whyImportant: 'Self-learners without a teacher get unstuck 10× faster the moment they stop fearing error messages.',
+    analogy: 'A smoke detector isn’t yelling at you for being bad at cooking — it’s politely pointing directly at the burning toast!',
+    realWorldApplications: ['Fixing `KeyError` when a CSV column name has a typo.', 'Catching `IndentationError` when spacing slips in loops.', 'Debugging `TypeError` when adding text `"5"` to number `3`.'],
+    conceptualSteps: [
+      { title: 'Step 1: Read the LAST line first', detail: 'That names the exact error type (e.g., `NameError: name "scroe" is not defined`).' },
+      { title: 'Step 2: Check the line number right above', detail: 'Python shows the exact line and even draws `^^^^` under the problem spot.' },
+      { title: 'Step 3: Match against the Big 5', detail: '`SyntaxError` (missing colon/quote), `IndentationError` (spaces), `NameError` (typo), `TypeError` (wrong type mix), `KeyError` (missing dict/column key).' },
+    ],
+    mathIntuition: 'Zero equations — pure debugging superpower!',
+    workedExamples: [{ title: 'Decoding a Real Traceback', problem: 'Line 2 throws `TypeError: can only concatenate str (not "int") to str`.', steps: ['Bottom line says `str` + `int` mismatch.', 'Fix by converting: `str(age)` or using an f-string `f"Age: {age}"`.'], result: 'Fixed in 5 seconds!' }],
+    codeExample: {
+      title: 'Fix the Intentional Bug (Run & Test!)',
+      filename: 'debug_practice.py',
+      code: `# Goal: calculate total score safely and print it!
+math_score = 88
+science_score = 92
+
+total = math_score + science_score
+print(f"Total score: {total} out of 200")`,
+      tests: `assert total == 180, f"Expected total == 180, got {total}"
+print("CHECK_PASSED: total calculated accurately!")`,
+      lineByLine: [
+        { line: 'total = math_score + science_score', explanation: 'Matches exact variable spelling (`math_score`, not `math_scroe`).' },
+        { line: 'print(f"Total score: {total} out of 200")', explanation: 'f-strings safely mix text and integers without TypeError!' },
+      ],
+      expectedOutput: `Total score: 180 out of 200\n✓ 1/1 checks passed`,
+      outputExplanation: 'Try misspelling `math_score` as `math_scroe` and click Run to watch Python politely report `NameError` — then fix it back!',
+    },
+    diagram: { kind: 'python-exception', title: 'Calm 3-Step Traceback Flow', caption: 'Always read the bottom line first, inspect the line number above it, fix one thing, and re-run.' },
+    advantages: ['Turns frustrating solo blocks into 15-second fixes.'],
+    disadvantages: ['Occasionally the *real* typo (like an unclosed parenthesis) sits on the line right *before* the reported line.'],
+    whenToUse: ['Every single time red error text appears!'],
+    whenNotToUse: ['Never blindly rewrite your whole file before reading the last line.'],
+    comparisons: [{ concept: 'SyntaxError vs Runtime Error', thisTopic: 'SyntaxError stops Python before running (missing `:`, `)`, `"`).', relatedTopic: 'Runtime errors (NameError, TypeError, ZeroDivisionError) happen while running.', whenToPrefer: 'Fix SyntaxErrors first since nothing below them can execute.' }],
+    commonMistakes: [{ mistake: 'Reading only the top line of a long traceback and panicking.', fix: 'Scroll straight to the bottom line!' }],
+    bestPractices: ['Change one thing at a time and re-run immediately.', 'Use f-strings instead of `"text " + str(x)`.'],
+    exercises: [
+      { title: 'Trigger a NameError', prompt: 'Temporarily change `math_score` to `math_scroe` in the editor and click Run to practice reading the error.', hint: 'Watch the last line.', solutionExplanation: 'Exact practice builds total confidence with tracebacks.' },
+      { title: 'Spot the Missing Colon', prompt: 'Why does `if score > 50` fail?', hint: 'End of `if` header.', solutionExplanation: 'Missing `:` causes `SyntaxError`.' },
+      { title: 'Fix Type Mixing', prompt: 'Fix `print("Score: " + 95)` cleanly.', hint: 'Use an f-string.', solutionExplanation: '`print(f"Score: {95}")`.' },
+    ],
+    homework: [
+      { level: 'Beginner', tasks: [{ question: 'List the Big 5 Python beginner errors and one cause for each.', hint: 'Syntax, Indent, Name, Type, Key.', answer: 'SyntaxError (missing `:`/`"`), IndentationError (wrong spaces), NameError (typo), TypeError (mixing str+int), KeyError (missing dict key).' }] },
+      { level: 'Intermediate', tasks: [{ question: 'Where do you check if Python reports a `SyntaxError` at the start of line 10?', hint: 'Unclosed bracket above.', answer: 'Check line 9 directly above for a missing `)`, `]`, `}`, or quote.' }] },
+      { level: 'Advanced', tasks: [{ question: 'Why is printing intermediate types (`print(type(x))`) so effective?', hint: 'Silent wrong types.', answer: 'Catches strings like `"42"` pretending to be integers before math fails downstream.' }] },
+    ],
+    fillInBlanks: [
+      { sentence: 'Always read a Python traceback starting from the _____ line.', answer: 'bottom', hint: 'Not the top!' },
+      { sentence: 'Mixing `"Age: " + 20` raises a `_____`.', answer: 'TypeError', hint: 'Wrong types.' },
+    ],
+    mcqs: [
+      { question: 'Where does a Python traceback show the exact error type and message?', options: ['The very top line', 'The very bottom (last) line', 'Hidden in RAM', 'Line 1 only'], correctIndex: 1, explanation: 'Always read bottom-up!' },
+      { question: 'Misspelling `count` as `conut` triggers:', options: ['SyntaxError', 'NameError', 'ZeroDivisionError', 'KeyError'], correctIndex: 1, explanation: 'Python cannot find variable `conut`.' },
+      { question: 'Accessing `user["emial"]` when key is `"email"` triggers:', options: ['KeyError', 'SyntaxError', 'ImportError', 'MemoryError'], correctIndex: 0, explanation: 'Missing dictionary key.' },
+      { question: 'Best way to safely print text mixed with numbers in Python?', options: ['"Age: " + age', 'f"Age: {age}"', 'age + "Age"', 'None'], correctIndex: 1, explanation: 'f-strings handle formatting automatically.' },
+      { question: 'True or False: Senior engineers still hit errors daily.', options: ['False, never', 'True — they just read tracebacks calmly and fix them fast', 'Only in Java', 'Only beginners'], correctIndex: 1, explanation: 'Debugging IS programming.' },
+    ],
+    interviewQuestions: [
+      { question: 'Walk me through your systematic debugging process.', answer: 'Reproduce minimally, read the full traceback bottom-up, inspect variable types/shapes right before failure, test one hypothesis at a time, and add a regression check.', tip: 'Structured, calm engineering answer.' },
+      { question: 'Difference between `KeyError` and `AttributeError`?', answer: '`KeyError` means a dictionary/DataFrame key does not exist; `AttributeError` means an object lacks that method/property (e.g., `None.split()`).', tip: 'Crisp precision!' },
+      { question: 'Why avoid bare `except:` blocks when debugging?', answer: 'They swallow the exact traceback silently, hiding bugs and making failures ten times harder to diagnose.', tip: 'Always catch specific exceptions.' },
+    ],
+    summary: ['Read tracebacks bottom-up: error type first, line number second.', 'Learn the Big 5: Syntax, Indentation, Name, Type, Key errors.', 'Errors are helpful feedback — never panic!'],
+  }),
+
+  'start-here/choosing-free-ai-tools': defineLesson({
+    slug: 'choosing-free-ai-tools',
+    moduleSlug: 'start-here',
+    sectionNumber: 1,
+    sectionSlug: 'zero-to-ai-orientation',
+    title: 'Choosing Free Tools: Browser vs Colab vs VS Code',
+    subtitle: 'Skip confusing installs on day one — pick the exact right free tool for your stage.',
+    difficulty: 'Beginner',
+    readTimeMinutes: 6,
+    keywords: ['Colab', 'VS Code', 'Anaconda', 'Pyodide', 'tools'],
+    objectives: ['Know when to use this site’s browser playground vs Google Colab vs VS Code.', 'Avoid getting stuck installing giant Anaconda bundles on day one.', 'Understand why GPUs only matter once you reach Deep Learning / Fine-Tuning.'],
+    introduction: 'Many beginners spend **three frustrating hours** fighting Anaconda installers before writing even `print("Hello")`! You do **not** need heavy local installs to start learning AI.',
+    simpleExplanation: 'Start in **this browser playground** (zero setup!). When you need Pandas, scikit-learn, or a free GPU, open **Google Colab**. When you start building real multi-file apps, APIs, and GitHub projects, move into **VS Code**.',
+    whyImportant: 'Choosing the right lightweight tool saves hours of setup headaches and keeps your momentum alive.',
+    analogy: 'Learning to ride a bike: start on smooth pavement (browser), move to a park trail (Colab), then buy mountain gear when you hit real trails (VS Code + local GPU).',
+    realWorldApplications: ['Quick syntax practice: Browser Pyodide right here.', 'ML notebooks & free T4 GPU: Google Colab / Kaggle Notebooks.', 'Production Flask/FastAPI/LangGraph repos: VS Code + `uv` or `venv`.'],
+    conceptualSteps: [
+      { title: 'Stage 1: Browser Playground (Week 1–2)', detail: 'Zero installs, works on any laptop or Chromebook — perfect for Python basics & math formulas.' },
+      { title: 'Stage 2: Google Colab (Weeks 3–10)', detail: 'Free cloud Jupyter notebook with NumPy, Pandas, PyTorch & optional T4 GPU preinstalled!' },
+      { title: 'Stage 3: VS Code (Projects & MLOps)', detail: 'Full professional editor with Git, virtual environments (`uv`/`venv`), debugger, and terminal.' },
+    ],
+    mathIntuition: 'Zero math — pure productivity wisdom.',
+    workedExamples: [{ title: 'Pick the Right Tool Fast', problem: 'You have an old 8 GB laptop and want to fine-tune BERT.', steps: ['Local CPU would take hours.', 'Open Google Colab → Runtime → T4 GPU (free!).'], result: 'Trains in minutes with zero hardware spend!' }],
+    hasCodeExample: false,
+    codeExample: { title: '', code: '', lineByLine: [], expectedOutput: '', outputExplanation: '' },
+    diagram: { kind: 'python-execution', title: '3-Stage Free AI Tool Ladder', caption: 'Browser Playground (Day 1) → Google Colab (ML/GPU) → VS Code + Git (Production Projects).' },
+    advantages: ['Zero setup blockers on day one.', '100% free path from hello world to fine-tuning LLMs.'],
+    disadvantages: ['Colab sessions reset after inactivity — always save notebooks to Drive or GitHub.'],
+    whenToUse: ['Whenever starting a new module or helping a friend set up cleanly.'],
+    whenNotToUse: ['Never spend 5 hours wrestling Anaconda on day one when Colab & browser Python exist!'],
+    comparisons: [{ concept: 'Google Colab vs Local Anaconda', thisTopic: 'Zero install, preloaded ML stack, free cloud T4 GPU.', relatedTopic: 'Heavy multi-GB local download, offline access.', whenToPrefer: 'Prefer Colab/VS Code+venv for almost all modern beginners.' }],
+    commonMistakes: [{ mistake: 'Installing 10 GB of packages before running your first `for` loop.', fix: 'Start right inside the browser or Colab!' }],
+    bestPractices: ['Back up Colab notebooks to GitHub regularly.', 'Use lightweight `venv` or `uv` instead of bloated global installs when moving local.'],
+    exercises: [
+      { title: 'Match 3 Scenarios', prompt: 'Pick Browser, Colab, or VS Code for: (a) Python loop practice, (b) training a CNN on images, (c) deploying a Flask API.', hint: 'Zero setup / free GPU / multi-file repo.', solutionExplanation: '(a) Browser, (b) Google Colab GPU, (c) VS Code.' },
+      { title: 'Skip the Bloat', prompt: 'When do you genuinely need a local NVIDIA GPU?', hint: 'Almost never at first.', solutionExplanation: 'Only for private offline training or heavy local LLM inference.' },
+      { title: 'Check Disk Habit', prompt: 'Where should important Colab notebooks live long-term?', hint: 'Version control!', solutionExplanation: 'Google Drive + GitHub.' },
+    ],
+    homework: [
+      { level: 'Beginner', tasks: [{ question: 'Name the 3 free tools in order from easiest to most production-ready.', hint: 'B, C, V.', answer: 'Browser Playground → Google Colab → VS Code.' }] },
+      { level: 'Intermediate', tasks: [{ question: 'Why is `uv` or `python -m venv` often lighter than Anaconda today?', hint: 'Disk size and speed.', answer: 'Installs only the exact packages each project needs in seconds instead of gigabytes.' }] },
+      { level: 'Advanced', tasks: [{ question: 'Explain one limitation of free cloud GPUs (Colab/Kaggle) and how to handle it.', hint: 'Session timeouts.', answer: 'Sessions disconnect and wipe ephemeral disk; checkpoint model weights to Drive/HF Hub regularly.' }] },
+    ],
+    fillInBlanks: [
+      { sentence: 'For free cloud T4 GPUs with zero installation, use Google _____.', answer: 'Colab', hint: 'Starts with C.' },
+      { sentence: 'For multi-file GitHub projects and REST APIs, use _____ Code.', answer: 'VS', hint: 'Two letters.' },
+    ],
+    mcqs: [
+      { question: 'Fastest zero-install way to learn Python basics on day one?', options: ['Browser playground', 'Dual-boot Linux', 'Buy an RTX 5090', 'Compile CPython'], correctIndex: 0, explanation: 'Zero friction gets you coding in seconds!' },
+      { question: 'Which free tool offers cloud GPUs for PyTorch & Hugging Face?', options: ['Notepad', 'Google Colab', 'Paint', 'Calculator'], correctIndex: 1, explanation: 'Includes free T4 GPU runtimes.' },
+      { question: 'Best tool for multi-file Flask, LangGraph, or MLOps repos?', options: ['VS Code', 'Sticky notes', 'Word', 'SMS'], correctIndex: 0, explanation: 'Full terminal, Git, debugger, and virtualenv integration.' },
+      { question: 'Why avoid leaving important files ONLY in Colab temporary storage?', options: ['Fonts change', 'Session resets delete temporary disk files', 'Python forbids it', 'No color'], correctIndex: 1, explanation: 'Always save to Drive or GitHub.' },
+      { question: 'True or False: Beginners must buy an expensive GPU laptop to start learning AI.', options: ['True', 'False — free browser & Colab tools cover almost everything!', 'Only for loops', 'Only for CSVs'], correctIndex: 1, explanation: 'Start free; upgrade only if you hit real limits.' },
+    ],
+    interviewQuestions: [
+      { question: 'Colab vs local VS Code environment — how do you choose for a team project?', answer: 'Notebooks shine for quick EDA and GPU experiments; VS Code + `pyproject.toml`/`uv`/Git shines for modular, tested, deployable production code.', tip: 'Balanced practical view.' },
+      { question: 'How do you keep a Colab notebook reproducible?', answer: 'Pin package versions, set random seeds, restart & run-all before sharing, and move core logic into versioned `.py` files.', tip: 'Great engineering hygiene.' },
+      { question: 'Why isolate dependencies per project?', answer: 'Prevents version conflicts between older and newer ML/AI libraries across projects.', tip: 'Core Python best practice.' },
+    ],
+    summary: ['Browser Playground for zero-setup basics.', 'Google Colab for ML libraries and free T4 GPUs.', 'VS Code + venv/uv + Git for real production projects.'],
+  }),
+
+  'start-here/your-first-prediction': defineLesson({
+    slug: 'your-first-prediction',
+    moduleSlug: 'start-here',
+    sectionNumber: 1,
+    sectionSlug: 'zero-to-ai-orientation',
+    title: 'Your First AI Prediction (10 Lines of Python)',
+    subtitle: 'Build and auto-test a tiny spam message classifier right in your browser!',
+    difficulty: 'Beginner',
+    readTimeMinutes: 8,
+    keywords: ['first prediction', 'classifier', 'Python', 'spam filter'],
+    objectives: ['Run real Python code inside your browser immediately.', 'See how scoring words classifies spam vs normal messages.', 'Pass your very first automated check!'],
+    introduction: 'Before reading another page of theory, **run a real working classifier right now!** This tiny 12-line Python program gives spammy words points, checks a message, and decides `SPAM` vs `SAFE` — the exact intuition behind Naive Bayes, Logistic Regression, and Bag of Words!',
+    simpleExplanation: 'Count how many suspicious words appear in a message. If the suspicion score hits 2 or higher, flag it as **SPAM**; otherwise mark it **SAFE**.',
+    whyImportant: 'Seeing real input → scoring logic → prediction demystifies "AI magic" instantly!',
+    analogy: 'A nightclub bouncer keeping a tiny checklist: one minor flag might pass, two+ flags stop you at the door.',
+    realWorldApplications: ['SMS/email spam filters.', 'Review sentiment scoring.', 'Customer ticket priority routing.'],
+    conceptualSteps: [
+      { title: 'Define signal words', detail: 'Keep a small list of classic spam indicators.' },
+      { title: 'Score the incoming message', detail: 'Lowercase the text and count how many signal words match.' },
+      { title: 'Apply a decision threshold', detail: '`score >= 2` → `"SPAM"`, else `"SAFE"` (real ML learns weights and thresholds automatically from data!).' },
+    ],
+    mathIntuition: 'Exact conceptual ancestor of linear scoring `score = w₁x₁ + w₂x₂ + ... + wₙxₙ >= threshold`.',
+    workedExamples: [{ title: 'Checking a Suspicious SMS', problem: 'Message: `"URGENT! Claim your FREE prize now!"`', steps: ['Lowercase words match: `urgent`, `claim`, `free`, `prize` → 4 hits.', '4 >= 2 → flagged `SPAM`!'], result: 'Clear explainable decision.' }],
+    codeExample: {
+      title: 'Tiny Spam Classifier (Click Run!)',
+      filename: 'first_prediction.py',
+      code: `SPAM_WORDS = {"free", "urgent", "win", "prize", "claim", "cash"}
+
+def predict(message: str) -> str:
+    words = set(message.lower().replace("!", "").split())
+    score = len(words & SPAM_WORDS)
+    return "SPAM" if score >= 2 else "SAFE"
+
+tests = [
+    "URGENT! Claim your FREE prize now!",
+    "Hey, want to grab lunch at 1pm?",
+    "You could win free cash today",
+]
+
+for msg in tests:
+    print(f"[{predict(msg):>4}] {msg}")`,
+      tests: `assert predict("URGENT! Claim your FREE prize now!") == "SPAM"
+assert predict("Hey, want to grab lunch at 1pm?") == "SAFE"
+assert predict("You could win free cash today") == "SPAM"`,
+      lineByLine: [
+        { line: 'SPAM_WORDS = {...}', explanation: 'A Python set stores unique signal words for super-fast matching.' },
+        { line: 'words & SPAM_WORDS', explanation: 'Set intersection finds every suspicious word present in the message!' },
+        { line: 'return "SPAM" if score >= 2 else "SAFE"', explanation: 'Simple threshold rule turning a numeric score into a class label.' },
+      ],
+      expectedOutput: `[SPAM] URGENT! Claim your FREE prize now!
+[SAFE] Hey, want to grab lunch at 1pm?
+[SPAM] You could win free cash today
+✓ 3/3 checks passed`,
+      outputExplanation: 'Real ML models replace our hand-picked `SPAM_WORDS` and threshold `2` with learned weights computed automatically from thousands of examples!',
+    },
+    diagram: { kind: 'nlp-pipeline', title: 'Text → Score → Prediction Pipeline', caption: 'Every text classifier follows this exact shape: clean text → extract signals → score → decide label.' },
+    advantages: ['100% explainable, instant, zero dependencies.'],
+    disadvantages: ['Brittle against creative spelling like `fr33` — which is why ML replaces hand rules!'],
+    whenToUse: ['Quick understandable baselines before training complex ML models.'],
+    whenNotToUse: ['Adversarial production spam systems where scammers adapt daily.'],
+    comparisons: [{ concept: 'Hand Rules vs ML Weights', thisTopic: 'You guess the words & weights manually.', relatedTopic: 'ML learns optimal weights directly from labeled emails.', whenToPrefer: 'Always test a tiny baseline first, then upgrade to ML.' }],
+    commonMistakes: [{ mistake: 'Forgetting `.lower()` so `"FREE"` fails to match `"free"`', fix: 'Always normalize text casing before matching!' }],
+    bestPractices: ['Test both positive (`SPAM`) and negative (`SAFE`) cases immediately.'],
+    exercises: [
+      { title: 'Add a Tricky Safe Message', prompt: 'Try `"Want a free coffee after work?"` — verify it returns `SAFE` (score = 1).', hint: 'Only 1 spam word.', solutionExplanation: 'Threshold 2 avoids false alarms on normal friendly messages!' },
+      { title: 'Add a Punctuation Fix', prompt: 'Notice `now!` keeps `!` — try stripping `?` and `,` too.', hint: 'Real NLP cleans punctuation cleanly.', solutionExplanation: 'Prevents `"free!"` from missing `"free"`.' },
+      { title: 'Spot a Limitation', prompt: 'Test `"Claim your FR33 pr1ze"`. Why does it fool our rule?', hint: 'Exact word matching.', solutionExplanation: 'Proves instantly why Machine Learning & embeddings exist!' },
+    ],
+    homework: [
+      { level: 'Beginner', tasks: [{ question: 'Lowercasing `"FREE"` gives what?', hint: 'Simple string method.', answer: '`"free"`.' }] },
+      { level: 'Intermediate', tasks: [{ question: 'What happens if you lower threshold from `2` to `1`?', hint: 'False positives vs false negatives.', answer: 'Catches more spam (higher Recall) but accidentally flags more normal messages as spam (lower Precision)!' }] },
+      { level: 'Advanced', tasks: [{ question: 'How does Logistic Regression upgrade this exact script?', hint: 'Weights learned from data.', answer: 'Assigns continuous learned weights to every word, sums them + bias, passes through Sigmoid to output a probability `0..1`.' }] },
+    ],
+    fillInBlanks: [
+      { sentence: 'Converting text to lowercase uses Python’s `_____()` method.', answer: 'lower', hint: 'Starts with l.' },
+      { sentence: 'Lowering the spam threshold catches more spam but increases _____ positives.', answer: 'false', hint: 'Wrong alarms.' },
+    ],
+    mcqs: [
+      { question: 'Why call `.lower()` before checking `SPAM_WORDS`?', options: ['Runs faster', 'So "FREE" matches "free"', 'Deletes spaces', 'Converts to JSON'], correctIndex: 1, explanation: 'Case normalization prevents missed matches.' },
+      { question: 'What does `words & SPAM_WORDS` compute in Python?', options: ['Sum', 'Set intersection (shared words)', 'Difference', 'Division'], correctIndex: 1, explanation: '`&` returns elements present in both sets.' },
+      { question: 'What tradeoff happens when lowering threshold from 2 to 1?', options: ['More false alarms (lower precision)', 'Zero mistakes', 'Smaller text', 'Faster CPU'], correctIndex: 0, explanation: 'Classic Precision vs Recall tradeoff!' },
+      { question: 'What replaces hand-written `SPAM_WORDS` in real ML?', options: ['Weights learned automatically from labeled data', 'Random guessing', 'CSS', 'Larger fonts'], correctIndex: 0, explanation: 'Training fits weights directly from examples.' },
+      { question: 'Which ML algorithm directly generalizes this word-scoring idea with probabilities?', options: ['Naive Bayes / Logistic Regression', 'Bubble Sort', 'HTML Parser', 'DNS'], correctIndex: 0, explanation: 'Both combine word evidence into calibrated class probabilities.' },
+    ],
+    interviewQuestions: [
+      { question: 'Why always build a simple rule-based baseline before ML?', answer: 'It validates your data pipeline, sets a minimum bar any ML model must beat, and often solves 80% of the problem in 10 minutes.', tip: 'Classic staff-level pragmatism!' },
+      { question: 'Explain false positive vs false negative on a spam filter.', answer: 'False positive = blocking a real boss/bank email (very painful!). False negative = letting one spam email into the inbox (mild annoyance).', tip: 'Always tie metrics to real user pain.' },
+      { question: 'What preprocessing bugs hurt text rules most?', answer: 'Inconsistent casing, attached punctuation (`"free!"`), Unicode variants, and zero-width tricks.', tip: 'Great NLP awareness.' },
+    ],
+    summary: ['You just ran and auto-verified a real classifier in Python!', 'Score signals + threshold = core idea behind linear ML models.', 'Congratulations — jump straight into Module 1: Python next!'],
+  }),
+};

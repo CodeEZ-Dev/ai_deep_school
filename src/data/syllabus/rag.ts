@@ -12,7 +12,7 @@ export const RAG_MODULE: ModuleMeta = {
   difficultyRange: 'Beginner → Advanced',
   sections: [
     {
-      number: 65,
+      number: 67,
       slug: 'modern-ai-systems',
       title: 'Modern AI Systems & Architecture',
       moduleSlug: 'rag',
@@ -57,7 +57,7 @@ export const RAG_MODULE: ModuleMeta = {
       ],
     },
     {
-      number: 66,
+      number: 68,
       slug: 'rag-architecture-section',
       title: 'Retrieval-Augmented Generation (RAG)',
       moduleSlug: 'rag',
@@ -106,7 +106,7 @@ export const RAG_MODULE: ModuleMeta = {
       ],
     },
     {
-      number: 67,
+      number: 69,
       slug: 'agents-memory-workflows',
       title: 'AI Agents & Memory Systems',
       moduleSlug: 'rag',
@@ -143,7 +143,7 @@ export const RAG_MODULE: ModuleMeta = {
       ],
     },
     {
-      number: 68,
+      number: 70,
       slug: 'apis-and-tool-calling',
       title: 'APIs & Tool Calling',
       moduleSlug: 'rag',
@@ -170,7 +170,7 @@ export const RAG_MODULE: ModuleMeta = {
       ],
     },
     {
-      number: 69,
+      number: 71,
       slug: 'ai-infra-security-scale',
       title: 'Infrastructure, Security & Scalability',
       moduleSlug: 'rag',
@@ -206,7 +206,7 @@ export const RAG_MODULE: ModuleMeta = {
       ],
     },
     {
-      number: 70,
+      number: 72,
       slug: 'enterprise-ai-patterns-section',
       title: 'Enterprise AI Patterns & Strategy',
       moduleSlug: 'rag',

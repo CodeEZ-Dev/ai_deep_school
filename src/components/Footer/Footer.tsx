@@ -26,6 +26,7 @@ export const Footer: React.FC = () => (
         <div className="md:col-span-5 space-y-2 text-sm">
           <div className="font-bold text-slate-900 dark:text-white">Core Tracks</div>
           <ul className="grid grid-cols-2 gap-x-6 gap-y-1.5 text-slate-600 dark:text-slate-400">
+            <li><Link to="/start-here/" className="hover:text-brand-600">Start Here (Zero to AI)</Link></li>
             <li><Link to="/python/" className="hover:text-brand-600">Python Programming</Link></li>
             <li><Link to="/statistics/" className="hover:text-brand-600">Statistics &amp; Math</Link></li>
             <li><Link to="/machine-learning/" className="hover:text-brand-600">Machine Learning</Link></li>
@@ -44,6 +45,7 @@ export const Footer: React.FC = () => (
           <div className="font-bold text-slate-900 dark:text-white">Practice &amp; Career</div>
           <ul className="space-y-1.5 text-slate-600 dark:text-slate-400">
             <li><Link to="/learning-paths/" className="hover:text-brand-600">Learning Paths</Link></li>
+            <li><Link to="/glossary/" className="hover:text-brand-600">AI Glossary</Link></li>
             <li><Link to="/syllabus/" className="hover:text-brand-600">Complete Syllabus</Link></li>
             <li><Link to="/practice/" className="hover:text-brand-600">Practice &amp; Assignments</Link></li>
             <li><Link to="/projects/" className="hover:text-brand-600">Real-World Projects</Link></li>

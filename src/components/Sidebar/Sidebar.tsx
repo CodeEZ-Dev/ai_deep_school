@@ -25,6 +25,7 @@ import {
   Workflow,
   Plug,
   Cpu,
+  BookOpenCheck,
   X,
 } from 'lucide-react';
 import { MODULES, MODULE_ACCENT_STYLES, TOTAL_LESSONS } from '../../data/syllabus';
@@ -38,22 +39,22 @@ const PLATFORM_NAV = [
 ];
 
 const TOOLS_NAV = [
-  { to: '/llm-finetune/', label: 'LLM Fine-Tune', icon: Cpu },
-  { to: '/mcp/', label: 'MCP (Model Context Protocol)', icon: Plug },
-  { to: '/agentic-ai/', label: 'Agentic AI', icon: Workflow },
-  { to: '/genai/', label: 'GenAI & LLMOps', icon: Sparkles },
-  { to: '/rag/', label: 'RAG, Agents & APIs', icon: Bot },
+  { to: '/glossary/', label: 'AI Glossary (Plain English)', icon: BookOpenCheck },
   { to: '/practice/', label: 'Practice Lab', icon: ClipboardCheck },
   { to: '/projects/', label: 'Projects', icon: FolderGit2 },
   { to: '/interviews/', label: 'Interview Prep', icon: Briefcase },
 ];
 
-const MODULE_NAV = [
+const CORE_MODULE_NAV = [
+  { to: '/start-here/', label: 'Start Here (Zero to AI)', icon: Compass, color: 'text-emerald-400' },
   { to: '/python/', label: 'Python', icon: Code2, color: 'text-blue-400' },
   { to: '/statistics/', label: 'Statistics & Math', icon: Sigma, color: 'text-emerald-400' },
   { to: '/machine-learning/', label: 'Machine Learning', icon: BrainCircuit, color: 'text-violet-400' },
   { to: '/mlops/', label: 'MLOps', icon: Container, color: 'text-amber-400' },
   { to: '/nlp/', label: 'NLP', icon: MessageSquareText, color: 'text-teal-400' },
+];
+
+const SPECIALIZATION_NAV = [
   { to: '/deep-learning/', label: 'Deep Learning', icon: Network, color: 'text-rose-400' },
   { to: '/rag/', label: 'RAG, Agents & APIs', icon: Bot, color: 'text-cyan-400' },
   { to: '/genai/', label: 'GenAI & LLMOps', icon: Sparkles, color: 'text-fuchsia-400' },
@@ -71,9 +72,12 @@ export const Sidebar: React.FC<SidebarProps> = ({ open, onClose }) => {
   const location = useLocation();
   const { isLessonComplete, progress, todayCompleted, dailyGoal } = useAcademy();
   const [treeQuery, setTreeQuery] = useState('');
+  const [showSpecializations, setShowSpecializations] = useState(() =>
+    SPECIALIZATION_NAV.some((item) => location.pathname.startsWith(item.to.replace(/\/$/, '')))
+  );
   const [expandedModules, setExpandedModules] = useState<Record<string, boolean>>(() => {
     const activeMod = MODULES.find((m) => location.pathname.startsWith(`/${m.slug}`));
-    return activeMod ? { [activeMod.slug]: true } : { python: true };
+    return activeMod ? { [activeMod.slug]: true } : { 'start-here': true, python: true };
   });
 
   const toggleModule = (slug: string) => {
@@ -215,12 +219,12 @@ export const Sidebar: React.FC<SidebarProps> = ({ open, onClose }) => {
           </div>
         </div>
 
-        {/* Core Modules quick links */}
+        {/* Core Foundations quick links */}
         <div className="space-y-0.5">
           <div className="px-3 mb-1.5 text-[10px] font-bold uppercase tracking-widest text-slate-400 dark:text-slate-500">
-            Tracks ({totalPct}%)
+            Core Foundations ({totalPct}%)
           </div>
-          {MODULE_NAV.map((item) => {
+          {CORE_MODULE_NAV.map((item) => {
             const Icon = item.icon;
             const active = isRouteActive(item.to);
             return (
@@ -239,6 +243,38 @@ export const Sidebar: React.FC<SidebarProps> = ({ open, onClose }) => {
               </Link>
             );
           })}
+        </div>
+
+        {/* Modern AI Specializations (collapsible to keep beginners calm!) */}
+        <div className="space-y-0.5">
+          <button
+            type="button"
+            onClick={() => setShowSpecializations((v) => !v)}
+            className="w-full flex items-center justify-between px-3 mb-1 text-[10px] font-bold uppercase tracking-widest text-slate-400 dark:text-slate-500 hover:text-slate-600 dark:hover:text-slate-300"
+          >
+            <span>AI Specializations (6)</span>
+            {showSpecializations ? <ChevronDown className="h-3.5 w-3.5" /> : <ChevronRight className="h-3.5 w-3.5" />}
+          </button>
+          {showSpecializations &&
+            SPECIALIZATION_NAV.map((item) => {
+              const Icon = item.icon;
+              const active = isRouteActive(item.to);
+              return (
+                <Link
+                  key={item.to}
+                  to={item.to}
+                  onClick={onClose}
+                  className={`flex items-center gap-2.5 rounded-xl px-3 py-1.5 text-xs font-medium transition ${
+                    active
+                      ? 'bg-slate-100 dark:bg-[#1d2140] text-slate-900 dark:text-white font-semibold'
+                      : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-[#191d36] hover:text-slate-900 dark:hover:text-white'
+                  }`}
+                >
+                  <Icon className={`h-3.5 w-3.5 shrink-0 ${item.color}`} />
+                  <span className="truncate">{item.label}</span>
+                </Link>
+              );
+            })}
         </div>
 
         {/* Searchable 64-Section Lesson Tree (Boot.dev style) */}

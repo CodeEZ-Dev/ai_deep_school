@@ -5,11 +5,11 @@ console.log(`Modules : ${MODULES.length}`);
 console.log(`Sections: ${TOTAL_SECTIONS}`);
 console.log(`Lessons : ${TOTAL_LESSONS}`);
 
-// 1. Check all 131 sections present and ordered 1..131
-if (TOTAL_SECTIONS !== 131) {
-  throw new Error(`Expected 131 sections, found ${TOTAL_SECTIONS}`);
+// 1. Check all 132 sections present and ordered 1..132
+if (TOTAL_SECTIONS !== 132) {
+  throw new Error(`Expected 132 sections, found ${TOTAL_SECTIONS}`);
 }
-for (let i = 0; i < 131; i++) {
+for (let i = 0; i < 132; i++) {
   if (ALL_SECTIONS[i].number !== i + 1) {
     throw new Error(`Section order mismatch at index ${i}: got ${ALL_SECTIONS[i].number}`);
   }
@@ -52,4 +52,4 @@ for (const slug of ['python/anaconda-installation', 'python/vs-code-setup', 'gen
 const codeCount = ALL_LESSONS.filter((l) => getLessonContent(l).hasCodeExample !== false).length;
 console.log(`Code playground shown on ${codeCount} hands-on lessons; hidden cleanly on ${TOTAL_LESSONS - codeCount} conceptual/setup/quiz lessons.`);
 
-console.log('ALL CONTENT CHECKS PASSED: 131 sections (11 modules incl. RAG, GenAI, Agentic AI, MCP & LLM Fine-Tune), zero duplicate routes, all lessons satisfy 28-point template!');
+console.log('ALL CONTENT CHECKS PASSED: 132 sections (12 modules incl. Start Here, Math Bridge, RAG, GenAI, Agentic AI, MCP & LLM Fine-Tune), zero duplicate routes, all lessons satisfy 28-point template!');

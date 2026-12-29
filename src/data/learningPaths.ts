@@ -8,14 +8,14 @@ export const LEARNING_PATHS: LearningPathItem[] = [
     duration: '8–10 Weeks',
     description:
       'Start from installing Python and VS Code, build confidence in loops, functions, data structures, NumPy, Pandas, SQLite, statistics, probability, and EDA.',
-    modules: ['python', 'statistics'],
+    modules: ['start-here', 'python', 'statistics'],
     outcomes: [
+      'Understand AI, ML, LLMs, terminal basics & errors with zero jargon',
       'Write clean Python programs and solve 20+ coding challenges',
       'Analyze real CSV datasets with NumPy, Pandas, and SQLite3',
-      'Interpret distributions, confidence intervals, hypothesis tests, and charts',
-      'Complete a full EDA & A/B testing portfolio report',
+      'Grasp vectors, dot products, derivatives, stats, probability & EDA',
     ],
-    recommendedStart: '/python/anaconda-installation/',
+    recommendedStart: '/start-here/what-is-ai-ml-llm/',
   },
   {
     id: 'ml-engineer',

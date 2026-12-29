@@ -12,7 +12,7 @@ export const GENAI_MODULE: ModuleMeta = {
   difficultyRange: 'Beginner → Advanced',
   sections: [
     {
-      number: 71,
+      number: 73,
       slug: 'genai-course-intro',
       title: 'Introduction to the Course',
       moduleSlug: 'genai',
@@ -23,7 +23,7 @@ export const GENAI_MODULE: ModuleMeta = {
       ],
     },
     {
-      number: 72,
+      number: 74,
       slug: 'intro-generative-ai',
       title: 'Introduction to Generative AI',
       moduleSlug: 'genai',
@@ -38,7 +38,7 @@ export const GENAI_MODULE: ModuleMeta = {
       ],
     },
     {
-      number: 73,
+      number: 75,
       slug: 'genai-preprocessing-embeddings',
       title: 'Data Preprocessing and Embeddings',
       moduleSlug: 'genai',
@@ -52,7 +52,7 @@ export const GENAI_MODULE: ModuleMeta = {
       ],
     },
     {
-      number: 74,
+      number: 76,
       slug: 'intro-llms',
       title: 'Introduction to Large Language Models',
       moduleSlug: 'genai',
@@ -63,7 +63,7 @@ export const GENAI_MODULE: ModuleMeta = {
       ],
     },
     {
-      number: 75,
+      number: 77,
       slug: 'huggingface-platform',
       title: 'Hugging Face Platform and Its API',
       moduleSlug: 'genai',
@@ -81,7 +81,7 @@ export const GENAI_MODULE: ModuleMeta = {
       ],
     },
     {
-      number: 76,
+      number: 78,
       slug: 'openai-complete-guide',
       title: 'Complete Guide to OpenAI',
       moduleSlug: 'genai',
@@ -100,7 +100,7 @@ export const GENAI_MODULE: ModuleMeta = {
       ],
     },
     {
-      number: 77,
+      number: 79,
       slug: 'mastering-prompt-engineering',
       title: 'Mastering Prompt Engineering',
       moduleSlug: 'genai',
@@ -115,7 +115,7 @@ export const GENAI_MODULE: ModuleMeta = {
       ],
     },
     {
-      number: 78,
+      number: 80,
       slug: 'master-vector-databases',
       title: 'Master Vector Databases for LLMs',
       moduleSlug: 'genai',
@@ -128,7 +128,7 @@ export const GENAI_MODULE: ModuleMeta = {
       ],
     },
     {
-      number: 79,
+      number: 81,
       slug: 'langchain-basic-to-advance',
       title: 'LangChain: Basic to Advanced',
       moduleSlug: 'genai',
@@ -148,7 +148,7 @@ export const GENAI_MODULE: ModuleMeta = {
       ],
     },
     {
-      number: 80,
+      number: 82,
       slug: 'open-source-llms',
       title: 'Learn to Use Open-Source LLMs',
       moduleSlug: 'genai',
@@ -161,7 +161,7 @@ export const GENAI_MODULE: ModuleMeta = {
       ],
     },
     {
-      number: 81,
+      number: 83,
       slug: 'genai-rag-section',
       title: 'Retrieval-Augmented Generation (RAG)',
       moduleSlug: 'genai',
@@ -173,7 +173,7 @@ export const GENAI_MODULE: ModuleMeta = {
       ],
     },
     {
-      number: 82,
+      number: 84,
       slug: 'fine-tuning-llms',
       title: 'Fine-Tuning LLMs',
       moduleSlug: 'genai',
@@ -184,7 +184,7 @@ export const GENAI_MODULE: ModuleMeta = {
       ],
     },
     {
-      number: 83,
+      number: 85,
       slug: 'llamaindex-basic-to-advance',
       title: 'LlamaIndex: Basic to Advanced',
       moduleSlug: 'genai',
@@ -196,7 +196,7 @@ export const GENAI_MODULE: ModuleMeta = {
       ],
     },
     {
-      number: 84,
+      number: 86,
       slug: 'genai-end-to-end-projects',
       title: 'End-to-End GenAI Projects',
       moduleSlug: 'genai',
@@ -208,7 +208,7 @@ export const GENAI_MODULE: ModuleMeta = {
       ],
     },
     {
-      number: 85,
+      number: 87,
       slug: 'llm-apps-deployment',
       title: 'LLM Apps Deployment',
       moduleSlug: 'genai',
@@ -218,7 +218,7 @@ export const GENAI_MODULE: ModuleMeta = {
       ],
     },
     {
-      number: 86,
+      number: 88,
       slug: 'llmops',
       title: 'LLMOps',
       moduleSlug: 'genai',
@@ -236,7 +236,7 @@ export const GENAI_MODULE: ModuleMeta = {
       ],
     },
     {
-      number: 87,
+      number: 89,
       slug: 'additional-modern-genai',
       title: 'Additional Modern GenAI Topics',
       moduleSlug: 'genai',

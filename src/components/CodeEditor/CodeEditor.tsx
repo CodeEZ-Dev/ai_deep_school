@@ -67,6 +67,7 @@ export const CodeEditor: React.FC<{ example: CodeExample }> = ({ example }) => {
   const [actualOutput, setActualOutput] = useState<string | null>(null);
   const [runtimeError, setRuntimeError] = useState<string | null>(null);
   const [durationMs, setDurationMs] = useState<number | null>(null);
+  const [checkStatus, setCheckStatus] = useState<{ passed: number; failed: string | null } | null>(null);
   const [showLineGuide, setShowLineGuide] = useState(true);
 
   // Sync editor state whenever navigating to a different lesson topic
@@ -74,6 +75,7 @@ export const CodeEditor: React.FC<{ example: CodeExample }> = ({ example }) => {
     setCode(example.code);
     setActualOutput(null);
     setRuntimeError(null);
+    setCheckStatus(null);
     setDurationMs(null);
     setStatusMsg('');
     setIsEditing(false);
@@ -100,6 +102,7 @@ export const CodeEditor: React.FC<{ example: CodeExample }> = ({ example }) => {
     setCode(example.code);
     setActualOutput(null);
     setRuntimeError(null);
+    setCheckStatus(null);
     setDurationMs(null);
     setStatusMsg('');
   };
@@ -108,11 +111,28 @@ export const CodeEditor: React.FC<{ example: CodeExample }> = ({ example }) => {
     setRunning(true);
     setRuntimeError(null);
     setActualOutput(null);
+    setCheckStatus(null);
     setStatusMsg('Starting Pyodide...');
     const res = await runPythonCode(code, setStatusMsg);
+    let nextChecks: { passed: number; failed: string | null } | null = null;
+    if (!res.error && example.tests?.trim()) {
+      const testLines = example.tests
+        .split('\n')
+        .map((l) => l.trim())
+        .filter((l) => l.startsWith('assert '));
+      const harness = `${code}\n\n# --- Auto-check assertions ---\n${example.tests}`;
+      const testRes = await runPythonCode(harness, () => setStatusMsg('Running auto-checks...'));
+      if (testRes.error) {
+        const lastLine = testRes.error.trim().split('\n').pop() || testRes.error;
+        nextChecks = { passed: 0, failed: lastLine };
+      } else {
+        nextChecks = { passed: Math.max(testLines.length, 1), failed: null };
+      }
+    }
     setRunning(false);
     setStatusMsg('');
     setDurationMs(res.durationMs);
+    setCheckStatus(nextChecks);
     if (res.error) {
       setRuntimeError(res.error);
       if (res.stdout) setActualOutput(res.stdout);
@@ -252,6 +272,18 @@ export const CodeEditor: React.FC<{ example: CodeExample }> = ({ example }) => {
               <div className="rounded-lg bg-rose-950/70 border border-rose-800 p-3 text-xs sm:text-sm text-rose-200 flex items-start gap-2">
                 <AlertTriangle className="h-4 w-4 shrink-0 mt-0.5 text-rose-400" />
                 <pre className="whitespace-pre-wrap overflow-x-auto font-mono">{runtimeError}</pre>
+              </div>
+            )}
+            {checkStatus && !checkStatus.failed && (
+              <div className="rounded-lg bg-emerald-950/70 border border-emerald-700 px-3 py-2 text-xs font-semibold text-emerald-300 flex items-center gap-2">
+                <Check className="h-4 w-4 text-emerald-400 shrink-0" />
+                <span>Auto-check passed: {checkStatus.passed}/{checkStatus.passed} checks passed!</span>
+              </div>
+            )}
+            {checkStatus && checkStatus.failed && (
+              <div className="rounded-lg bg-amber-950/70 border border-amber-700 px-3 py-2 text-xs text-amber-200 flex items-start gap-2">
+                <AlertTriangle className="h-4 w-4 text-amber-400 shrink-0 mt-0.5" />
+                <span><strong>Auto-check failed:</strong> {checkStatus.failed}</span>
               </div>
             )}
           </div>

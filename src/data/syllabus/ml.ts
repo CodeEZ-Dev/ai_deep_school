@@ -12,7 +12,7 @@ export const ML_MODULE: ModuleMeta = {
   difficultyRange: 'Beginner → Advanced',
   sections: [
     {
-      number: 26,
+      number: 28,
       slug: 'intro-ml',
       title: 'Introduction to Machine Learning',
       moduleSlug: 'machine-learning',
@@ -29,7 +29,7 @@ export const ML_MODULE: ModuleMeta = {
       ],
     },
     {
-      number: 27,
+      number: 29,
       slug: 'linear-regression',
       title: 'Linear Regression',
       moduleSlug: 'machine-learning',
@@ -46,7 +46,7 @@ export const ML_MODULE: ModuleMeta = {
       ],
     },
     {
-      number: 28,
+      number: 30,
       slug: 'regularization',
       title: 'Regularization',
       moduleSlug: 'machine-learning',
@@ -61,7 +61,7 @@ export const ML_MODULE: ModuleMeta = {
       ],
     },
     {
-      number: 29,
+      number: 31,
       slug: 'ml-lifecycle',
       title: 'Complete ML Project Lifecycle',
       moduleSlug: 'machine-learning',
@@ -80,7 +80,7 @@ export const ML_MODULE: ModuleMeta = {
       ],
     },
     {
-      number: 30,
+      number: 32,
       slug: 'logistic-regression',
       title: 'Logistic Regression',
       moduleSlug: 'machine-learning',
@@ -99,7 +99,7 @@ export const ML_MODULE: ModuleMeta = {
       ],
     },
     {
-      number: 31,
+      number: 33,
       slug: 'svm',
       title: 'Support Vector Machines',
       moduleSlug: 'machine-learning',
@@ -116,7 +116,7 @@ export const ML_MODULE: ModuleMeta = {
       ],
     },
     {
-      number: 32,
+      number: 34,
       slug: 'naive-bayes',
       title: 'Naive Bayes',
       moduleSlug: 'machine-learning',
@@ -131,7 +131,7 @@ export const ML_MODULE: ModuleMeta = {
       ],
     },
     {
-      number: 33,
+      number: 35,
       slug: 'knn',
       title: 'K-Nearest Neighbors',
       moduleSlug: 'machine-learning',
@@ -147,7 +147,7 @@ export const ML_MODULE: ModuleMeta = {
       ],
     },
     {
-      number: 34,
+      number: 36,
       slug: 'decision-trees',
       title: 'Decision Trees',
       moduleSlug: 'machine-learning',
@@ -165,7 +165,7 @@ export const ML_MODULE: ModuleMeta = {
       ],
     },
     {
-      number: 35,
+      number: 37,
       slug: 'random-forest',
       title: 'Random Forest',
       moduleSlug: 'machine-learning',
@@ -181,7 +181,7 @@ export const ML_MODULE: ModuleMeta = {
       ],
     },
     {
-      number: 36,
+      number: 38,
       slug: 'adaboost',
       title: 'AdaBoost',
       moduleSlug: 'machine-learning',
@@ -198,7 +198,7 @@ export const ML_MODULE: ModuleMeta = {
       ],
     },
     {
-      number: 37,
+      number: 39,
       slug: 'gradient-boosting',
       title: 'Gradient Boosting',
       moduleSlug: 'machine-learning',
@@ -211,7 +211,7 @@ export const ML_MODULE: ModuleMeta = {
       ],
     },
     {
-      number: 38,
+      number: 40,
       slug: 'xgboost',
       title: 'XGBoost',
       moduleSlug: 'machine-learning',
@@ -227,7 +227,7 @@ export const ML_MODULE: ModuleMeta = {
       ],
     },
     {
-      number: 39,
+      number: 41,
       slug: 'unsupervised-learning',
       title: 'Unsupervised Learning',
       moduleSlug: 'machine-learning',
@@ -239,7 +239,7 @@ export const ML_MODULE: ModuleMeta = {
       ],
     },
     {
-      number: 40,
+      number: 42,
       slug: 'pca',
       title: 'PCA',
       moduleSlug: 'machine-learning',
@@ -257,7 +257,7 @@ export const ML_MODULE: ModuleMeta = {
       ],
     },
     {
-      number: 41,
+      number: 43,
       slug: 'kmeans',
       title: 'K-Means Clustering',
       moduleSlug: 'machine-learning',
@@ -272,7 +272,7 @@ export const ML_MODULE: ModuleMeta = {
       ],
     },
     {
-      number: 42,
+      number: 44,
       slug: 'hierarchical-clustering',
       title: 'Hierarchical Clustering',
       moduleSlug: 'machine-learning',
@@ -286,7 +286,7 @@ export const ML_MODULE: ModuleMeta = {
       ],
     },
     {
-      number: 43,
+      number: 45,
       slug: 'dbscan',
       title: 'DBSCAN',
       moduleSlug: 'machine-learning',
@@ -302,7 +302,7 @@ export const ML_MODULE: ModuleMeta = {
       ],
     },
     {
-      number: 44,
+      number: 46,
       slug: 'silhouette-analysis',
       title: 'Silhouette Analysis',
       moduleSlug: 'machine-learning',
@@ -314,7 +314,7 @@ export const ML_MODULE: ModuleMeta = {
       ],
     },
     {
-      number: 45,
+      number: 47,
       slug: 'anomaly-detection',
       title: 'Anomaly Detection',
       moduleSlug: 'machine-learning',

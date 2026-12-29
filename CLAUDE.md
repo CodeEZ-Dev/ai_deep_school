@@ -39,23 +39,25 @@ npm run verify:content && npm run typecheck && npm run build
 
 ## 3. Current Curriculum Totals (Single Source of Truth: `src/data/syllabus.ts`)
 
-- **11 Modules** · **131 Contiguous Sections (`1..131`)** · **947 Lessons**
+- **12 Modules** · **132 Contiguous Sections (`1..132`)** · **945 Lessons**
 - **6 Learning Paths** (`src/data/learningPaths.ts`)
-- **Code Playground Split:** Shown on `230` hands-on lessons; cleanly hidden (`hasCodeExample: false`) on `717` conceptual, installation/setup, quiz, role-play, and benchmarking lessons.
+- **AI Glossary:** 65 plain-English terms (`/glossary/`, `src/data/glossary.ts`)
+- **Code Playground Split:** Shown on `234` hands-on lessons (with optional auto-graded `tests?: string` assertions); cleanly hidden (`hasCodeExample: false`) on `711` conceptual, installation/setup, quiz, and role-play lessons.
 
 | # | Module Slug | Sections | Count | Lessons | Source File |
 | - | :--- | :--- | - | - | :--- |
-| M1 | `python` | `1..19` | 19 | 116 | `src/data/syllabus/python.ts` |
-| M2 | `statistics` | `20..25` | 6 | 61 | `src/data/syllabus/stats.ts` |
-| M3 | `machine-learning` | `26..45` | 20 | 135 | `src/data/syllabus/ml.ts` |
-| M4 | `mlops` | `46..50` | 5 | 59 | `src/data/syllabus/mlops.ts` |
-| M5 | `nlp` | `51` | 1 | 21 | `src/data/syllabus/nlp.ts` |
-| M6 | `deep-learning` | `52..64` | 13 | 125 | `src/data/syllabus/dl.ts` |
-| M7 | `rag` | `65..70` | 6 | 18 | `src/data/syllabus/rag.ts` |
-| M8 | `genai` | `71..87` | 17 | 81 | `src/data/syllabus/genai.ts` |
-| M9 | `agentic-ai` | `88..109` | 22 | 124 | `src/data/syllabus/agenticAi.ts` |
-| M10 | `mcp` | `110..115` | 6 | 20 | `src/data/syllabus/mcp.ts` |
-| M11 | `llm-finetune` | `116..131` | 16 | 187 | `src/data/syllabus/llmFinetune.ts` |
+| M0 | `start-here` | `1` | 1 | 6 | `src/data/syllabus/startHere.ts` |
+| M1 | `python` | `2..20` | 19 | 116 | `src/data/syllabus/python.ts` |
+| M2 | `statistics` | `21..27` | 7 | 67 | `src/data/syllabus/stats.ts` *(includes Math Foundations Bridge)* |
+| M3 | `machine-learning` | `28..47` | 20 | 135 | `src/data/syllabus/ml.ts` |
+| M4 | `mlops` | `48..52` | 5 | 59 | `src/data/syllabus/mlops.ts` |
+| M5 | `nlp` | `53` | 1 | 21 | `src/data/syllabus/nlp.ts` |
+| M6 | `deep-learning` | `54..66` | 13 | 125 | `src/data/syllabus/dl.ts` |
+| M7 | `rag` | `67..72` | 6 | 18 | `src/data/syllabus/rag.ts` |
+| M8 | `genai` | `73..89` | 17 | 81 | `src/data/syllabus/genai.ts` |
+| M9 | `agentic-ai` | `90..111` | 22 | 124 | `src/data/syllabus/agenticAi.ts` |
+| M10 | `mcp` | `112..117` | 6 | 20 | `src/data/syllabus/mcp.ts` |
+| M11 | `llm-finetune` | `118..132` | 15 | 173 | `src/data/syllabus/llmFinetune.ts` |
 
 *(Expanded collapsed syllabus sections are preserved and marked with `isExpandedSection` / `isExpandedCurriculum`: Python §12 Advanced Python, Statistics §22 Probability Distributions, §23 Inferential Statistics. Deduplicated: Udemy housekeeping intros, `Course Introduction`/`Course Materials`, and 27 cross-module duplicate topics were removed previously.)*
 
@@ -136,7 +138,7 @@ npm run verify:content && npm run typecheck && npm run build
 
 ## 6. Hard Architectural & Content Invariants (Enforced by `scripts/verify-content.ts`)
 
-1. **Contiguous section numbers `1..131`:** Every section across `MODULES` must be ordered sequentially without gaps or duplicates.
+1. **Contiguous section numbers `1..132`:** Every section across `MODULES` must be ordered sequentially without gaps or duplicates.
 2. **Unique lesson keys:** Every `<moduleSlug>/<subtopicSlug>` route must be globally unique.
 3. **28-point Mandatory Lesson Template:** Every resolved `LessonContent` must include non-empty title/objectives/intro/simpleExplanation, **3** exercises, **3** homework tiers (`Beginner`, `Intermediate`, `Advanced`), **5** MCQs, and **3** interview questions.
 4. **No boilerplate prose:** `introduction` and `simpleExplanation` must never match `/in Section \d+/i`.

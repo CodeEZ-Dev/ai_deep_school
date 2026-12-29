@@ -12,7 +12,7 @@ export const NLP_MODULE: ModuleMeta = {
   difficultyRange: 'Beginner → Advanced',
   sections: [
     {
-      number: 51,
+      number: 53,
       slug: 'nlp-for-ml',
       title: 'NLP for Machine Learning',
       moduleSlug: 'nlp',

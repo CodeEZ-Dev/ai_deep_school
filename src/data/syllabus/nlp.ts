@@ -1,0 +1,45 @@
+import type { ModuleMeta } from '../../types/curriculum';
+
+export const NLP_MODULE: ModuleMeta = {
+  slug: 'nlp',
+  number: 5,
+  title: 'Natural Language Processing',
+  shortTitle: 'NLP',
+  description:
+    'Turn raw human text into meaningful numerical features and production classifiers using preprocessing, TF-IDF, N-grams, Word2Vec, Gensim, spam detection, and sentiment analysis.',
+  accentColor: 'teal',
+  icon: 'MessageSquareText',
+  difficultyRange: 'Beginner → Advanced',
+  sections: [
+    {
+      number: 51,
+      slug: 'nlp-for-ml',
+      title: 'NLP for Machine Learning',
+      moduleSlug: 'nlp',
+      description: 'Complete classical-to-embedding Natural Language Processing pipeline.',
+      subtopics: [
+        { slug: 'nlp-fundamentals', title: 'NLP Fundamentals', shortDesc: 'Why human language is hard for computers: ambiguity, syntax, and semantics.', difficulty: 'Beginner', readTimeMinutes: 9, keywords: ['NLP', 'corpus', 'documents', 'tokens'], language: 'Conceptual' },
+        { slug: 'nlp-real-world-applications', title: 'Real-World Applications', shortDesc: 'Search, spam filters, sentiment, chatbots, translation, and clinical extraction.', difficulty: 'Beginner', readTimeMinutes: 8, keywords: ['applications', 'search', 'chatbots'], language: 'Conceptual' },
+        { slug: 'tokenization', title: 'Tokenization', shortDesc: 'Sentence, word, and subword splitting (BPE/WordPiece intuition).', difficulty: 'Beginner', readTimeMinutes: 10, keywords: ['tokenization', 'NLTK', 'BPE', 'tokens'], language: 'Python' },
+        { slug: 'stemming', title: 'Stemming', shortDesc: 'Fast rule-based suffix stripping: Porter, Snowball, and Regexp stemmers.', difficulty: 'Beginner', readTimeMinutes: 9, keywords: ['stemming', 'porter', 'snowball'], language: 'Python' },
+        { slug: 'lemmatization', title: 'Lemmatization', shortDesc: 'Dictionary-aware morphological reduction to valid root lemmas.', difficulty: 'Beginner', readTimeMinutes: 10, keywords: ['lemmatization', 'wordnet', 'POS'], language: 'Python' },
+        { slug: 'stop-words', title: 'Stop Words', shortDesc: 'Filtering high-frequency filler words — and when NOT to drop negations.', difficulty: 'Beginner', readTimeMinutes: 8, keywords: ['stopwords', 'negation', 'filtering'], language: 'Python' },
+        { slug: 'pos-tagging', title: 'POS Tagging', shortDesc: 'Labeling nouns, verbs, adjectives, and adverbs in context.', difficulty: 'Intermediate', readTimeMinutes: 10, keywords: ['POS', 'part of speech', 'grammar'], language: 'Python' },
+        { slug: 'named-entity-recognition', title: 'Named Entity Recognition', shortDesc: 'Extracting people, organizations, dates, locations, and money automatically.', difficulty: 'Intermediate', readTimeMinutes: 10, keywords: ['NER', 'entities', 'spaCy'], language: 'Python' },
+        { slug: 'one-hot-encoding-nlp', title: 'One-Hot Encoding', shortDesc: 'Binary vocabulary vectors, sparsity explosion, and lack of semantic similarity.', difficulty: 'Beginner', readTimeMinutes: 9, keywords: ['one-hot', 'sparse', 'vocabulary'], language: 'Python' },
+        { slug: 'bag-of-words', title: 'Bag of Words', shortDesc: 'CountVectorizer matrices representing document word frequencies.', difficulty: 'Beginner', readTimeMinutes: 10, keywords: ['BoW', 'CountVectorizer', 'frequency'], language: 'Python' },
+        { slug: 'n-grams', title: 'N-Grams', shortDesc: 'Unigrams, bigrams, and trigrams capturing short phrase order like "not good".', difficulty: 'Intermediate', readTimeMinutes: 10, keywords: ['n-grams', 'bigrams', 'trigrams'], language: 'Python' },
+        { slug: 'tf-idf', title: 'TF-IDF', shortDesc: 'Balancing term frequency with inverse document rarity mathematically.', difficulty: 'Intermediate', readTimeMinutes: 12, keywords: ['TF-IDF', 'IDF', 'weights'], formulaNames: ['TF-IDF'], language: 'Math' },
+        { slug: 'word-embeddings', title: 'Word Embeddings', shortDesc: 'Dense low-dimensional vectors capturing meaning and analogies.', difficulty: 'Intermediate', readTimeMinutes: 11, keywords: ['embeddings', 'cosine similarity', 'dense'], language: 'Math' },
+        { slug: 'word2vec', title: 'Word2Vec', shortDesc: 'Learning semantic vector spaces from sliding context windows.', difficulty: 'Intermediate', readTimeMinutes: 12, keywords: ['word2vec', 'distributed representation'], algorithms: ['Word2Vec'], language: 'Python' },
+        { slug: 'cbow', title: 'CBOW', shortDesc: 'Continuous Bag of Words: predicting the center word from surrounding context.', difficulty: 'Intermediate', readTimeMinutes: 10, keywords: ['CBOW', 'context window'], language: 'Math' },
+        { slug: 'skip-gram', title: 'Skip-Gram', shortDesc: 'Predicting surrounding context words from a single center target word.', difficulty: 'Intermediate', readTimeMinutes: 10, keywords: ['skip-gram', 'negative sampling'], language: 'Math' },
+        { slug: 'average-word2vec', title: 'Average Word2Vec', shortDesc: 'Pooling word vectors into fixed-length document embeddings.', difficulty: 'Intermediate', readTimeMinutes: 10, keywords: ['average word2vec', 'pooling', 'document vector'], language: 'Python' },
+        { slug: 'gensim', title: 'Gensim', shortDesc: 'Training custom Word2Vec models and loading pretrained embeddings in Python.', difficulty: 'Intermediate', readTimeMinutes: 11, keywords: ['gensim', 'most_similar', 'embeddings'], language: 'Python' },
+        { slug: 'spam-classification', title: 'Spam Classification', shortDesc: 'End-to-end SMS spam classifier comparing BoW, TF-IDF, and Naive Bayes.', difficulty: 'Intermediate', readTimeMinutes: 13, keywords: ['spam', 'classification', 'Naive Bayes'], language: 'Python' },
+        { slug: 'sentiment-analysis', title: 'Sentiment Analysis', shortDesc: 'Polarity classification, negation handling, and error inspection.', difficulty: 'Intermediate', readTimeMinutes: 12, keywords: ['sentiment', 'polarity', 'reviews'], language: 'Python' },
+        { slug: 'kindle-review-sentiment', title: 'Kindle Review Sentiment Analysis', shortDesc: 'Full project pipeline on imbalanced product reviews with TF-IDF & Word2Vec.', difficulty: 'Advanced', readTimeMinutes: 14, keywords: ['kindle', 'reviews', 'project'], language: 'Python' },
+      ],
+    },
+  ],
+};

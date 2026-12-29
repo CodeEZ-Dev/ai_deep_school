@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>AI Deep School</title>
+    <script>
+      // Single Page Apps for GitHub Pages — preserves deep lesson URLs on refresh.
+      // For project pages (username.github.io/repo-name/...), set pathSegmentsToKeep = 1.
+      // For user/custom domain sites (domain.com/...), set pathSegmentsToKeep = 0.
+      var isGithubProjectHost = window.location.hostname.endsWith('.github.io');
+      var pathSegmentsToKeep = isGithubProjectHost ? 1 : 0;
+
+      var l = window.location;
+      l.replace(
+        l.protocol +
+          '//' +
+          l.hostname +
+          (l.port ? ':' + l.port : '') +
+          l.pathname
+            .split('/')
+            .slice(0, 1 + pathSegmentsToKeep)
+            .join('/') +
+          '/?/' +
+          l.pathname.slice(1).split('/').slice(pathSegmentsToKeep).join('/').replace(/&/g, '~and~') +
+          (l.search ? '&' + l.search.slice(1).replace(/&/g, '~and~') : '') +
+          l.hash
+      );
+    </script>
+  </head>
+  <body></body>
+</html>

@@ -1,0 +1,119 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+  }
+
+  body {
+    @apply bg-[#f6f7fb] text-slate-900 dark:bg-[#0a0b14] dark:text-slate-100 transition-colors duration-200;
+  }
+
+  code, pre {
+    font-family: 'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+
+  :focus-visible {
+    @apply outline-none ring-2 ring-brand-500 ring-offset-2 ring-offset-white dark:ring-offset-[#0a0b14];
+  }
+}
+
+@layer components {
+  .card {
+    @apply bg-white dark:bg-[#131528] border border-slate-200/80 dark:border-[#242845] rounded-2xl shadow-card;
+  }
+
+  .card-hover {
+    @apply card transition-all duration-200 hover:border-brand-400/70 dark:hover:border-brand-500/70 hover:shadow-soft hover:-translate-y-0.5;
+  }
+
+  .bento-dark {
+    @apply bg-[#0e1121] border border-[#232744] text-white;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-brand-600 to-brand-500 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:from-brand-500 hover:to-violet-500 active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-primary:hover:not(:disabled) {
+    box-shadow: 0 0 24px -4px rgba(116, 83, 255, 0.38);
+  }
+
+  .shadow-glow {
+    box-shadow: 0 0 24px -4px rgba(116, 83, 255, 0.35);
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 dark:border-[#2a2f52] bg-white dark:bg-[#181b33] px-4 py-2.5 text-sm font-medium text-slate-700 dark:text-slate-200 transition hover:bg-slate-50 dark:hover:bg-[#202442];
+  }
+
+  .badge {
+    @apply inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-medium;
+  }
+
+  .pill-tab {
+    @apply inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold transition cursor-pointer shrink-0;
+  }
+
+  .lesson-prose p {
+    @apply text-slate-700 dark:text-slate-300 leading-relaxed;
+  }
+
+  .lesson-prose ul {
+    @apply list-disc pl-5 space-y-1.5 text-slate-700 dark:text-slate-300;
+  }
+
+  .lesson-prose ol {
+    @apply list-decimal pl-5 space-y-1.5 text-slate-700 dark:text-slate-300;
+  }
+}
+
+/* Sleek scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-slate-300/80 dark:bg-[#2c3156] rounded-full;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-slate-400 dark:bg-brand-500/70;
+}
+
+/* Hide scrollbars on horizontal lesson pill strip */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* KaTeX dark mode readability */
+.dark .katex {
+  color: #e2e8f0;
+}
+
+.katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.5rem 0;
+  margin: 0 !important;
+}
+
+/* Code syntax colors (Boot.dev / VS Code Midnight aesthetic) */
+.tok-kw { color: #c084fc; font-weight: 600; }
+.tok-fn { color: #60a5fa; }
+.tok-str { color: #86efac; }
+.tok-num { color: #fbbf24; }
+.tok-cmt { color: #64748b; font-style: italic; }
+.tok-cls { color: #f472b6; }
+.tok-op { color: #cbd5e1; }

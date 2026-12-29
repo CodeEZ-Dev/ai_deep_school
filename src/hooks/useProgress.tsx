@@ -4,14 +4,21 @@ import type { ProgressState } from '../types/curriculum';
 const STORAGE_KEY = 'adsa_progress_v1';
 const THEME_KEY = 'adsa_theme';
 
+export function toLocalISO(date: Date): string {
+  const y = date.getFullYear();
+  const m = String(date.getMonth() + 1).padStart(2, '0');
+  const d = String(date.getDate()).padStart(2, '0');
+  return `${y}-${m}-${d}`;
+}
+
 export function getTodayISO(): string {
-  return new Date().toISOString().slice(0, 10);
+  return toLocalISO(new Date());
 }
 
 function getYesterdayISO(): string {
   const d = new Date();
   d.setDate(d.getDate() - 1);
-  return d.toISOString().slice(0, 10);
+  return toLocalISO(d);
 }
 
 const DEFAULT_PROGRESS: ProgressState = {

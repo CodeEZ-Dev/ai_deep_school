@@ -23,6 +23,7 @@ import {
   Trophy,
   X,
   Search,
+  Newspaper,
 } from 'lucide-react';
 import {
   ResponsiveContainer,
@@ -566,6 +567,7 @@ export const DashboardPage: React.FC = () => {
               {[
                 { to: nextLessonPath, label: completedCount ? 'Resume Next Lesson' : 'Start from Zero', icon: Sparkles, accent: 'text-brand-400' },
                 { to: '/glossary/', label: 'AI Glossary', icon: BookOpen, accent: 'text-emerald-400' },
+                { to: '/news/', label: 'AI & Tech News Hub', icon: Newspaper, accent: 'text-sky-400' },
                 { to: '/practice/', label: 'Practice Lab', icon: ClipboardCheck, accent: 'text-violet-400' },
                 { to: '/projects/', label: 'Capstone Projects', icon: FolderGit2, accent: 'text-amber-400' },
                 { to: '/interviews/', label: 'Interview Prep', icon: Briefcase, accent: 'text-rose-400' },

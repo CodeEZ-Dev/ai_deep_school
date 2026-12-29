@@ -26,6 +26,7 @@ import {
   Plug,
   Cpu,
   BookOpenCheck,
+  Newspaper,
   X,
 } from 'lucide-react';
 import { MODULES, MODULE_ACCENT_STYLES, TOTAL_LESSONS } from '../../data/syllabus';
@@ -39,6 +40,7 @@ const PLATFORM_NAV = [
 ];
 
 const TOOLS_NAV = [
+  { to: '/news/', label: 'AI & Tech News Hub', icon: Newspaper },
   { to: '/glossary/', label: 'AI Glossary (Plain English)', icon: BookOpenCheck },
   { to: '/practice/', label: 'Practice Lab', icon: ClipboardCheck },
   { to: '/projects/', label: 'Projects', icon: FolderGit2 },

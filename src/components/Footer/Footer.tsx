@@ -49,6 +49,7 @@ export const Footer: React.FC = () => (
           <div className="font-bold text-slate-900 dark:text-white">Practice &amp; Career</div>
           <ul className="space-y-1.5 text-slate-600 dark:text-slate-400">
             <li><Link to="/learning-paths/" className="hover:text-brand-600">Learning Paths</Link></li>
+            <li><Link to="/news/" className="hover:text-brand-600">AI &amp; Tech News Hub</Link></li>
             <li><Link to="/glossary/" className="hover:text-brand-600">AI Glossary</Link></li>
             <li><Link to="/syllabus/" className="hover:text-brand-600">Complete Syllabus</Link></li>
             <li><Link to="/practice/" className="hover:text-brand-600">Practice &amp; Assignments</Link></li>

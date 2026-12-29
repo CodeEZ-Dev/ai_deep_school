@@ -31,6 +31,9 @@ const DashboardPage = lazy(() =>
 const GlossaryPage = lazy(() =>
   import('../pages/Glossary/GlossaryPage').then((m) => ({ default: m.GlossaryPage }))
 );
+const NewsPage = lazy(() =>
+  import('../pages/News/NewsPage').then((m) => ({ default: m.NewsPage }))
+);
 
 const PageLoader: React.FC = () => (
   <div className="flex items-center justify-center min-h-[50vh]">
@@ -57,6 +60,7 @@ export const AppRouter: React.FC = () => {
               <Route path="/practice/*" element={<PracticePage />} />
               <Route path="/interviews/*" element={<InterviewsPage />} />
               <Route path="/glossary/*" element={<GlossaryPage />} />
+              <Route path="/news/*" element={<NewsPage />} />
               <Route path="/dashboard/*" element={<DashboardPage />} />
 
               {/* Module overviews */}

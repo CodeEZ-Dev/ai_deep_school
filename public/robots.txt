@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://codeez-dev.github.io/ai_deep_school/sitemap.xml

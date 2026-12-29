@@ -384,12 +384,10 @@ Flattened: [1, 2, 3, 4, 5, 6]`,
 
 for c in [-40, 0, 25, 37, 100]:
     f = celsius_to_fahrenheit(c)
-    print(f"{c:>4}°C  =  {f:>5.1f}°F")
-
-assert celsius_to_fahrenheit(0) == 32.0
+    print(f"{c:>4}°C  =  {f:>5.1f}°F")`,
+      tests: `assert celsius_to_fahrenheit(0) == 32.0
 assert celsius_to_fahrenheit(-40) == -40.0
-assert celsius_to_fahrenheit(100) == 212.0
-print("All conversion tests passed!")`,
+assert celsius_to_fahrenheit(100) == 212.0`,
       lineByLine: [
         { line: 'def celsius_to_fahrenheit(celsius: float) -> float:', explanation: 'Function signature with clear parameter and return type hints.' },
         { line: 'return (celsius * 9 / 5) + 32', explanation: 'Computes Fahrenheit using exact floating-point division.' },
@@ -399,8 +397,7 @@ print("All conversion tests passed!")`,
    0°C  =   32.0°F
   25°C  =   77.0°F
   37°C  =   98.6°F
- 100°C  =  212.0°F
-All conversion tests passed!`,
+ 100°C  =  212.0°F`,
       outputExplanation: 'All three reference points pass, verifying the formula is implemented accurately.',
     },
     diagram: { kind: 'linear-regression', title: 'Linear Scaling Relationship', caption: 'F = 1.8C + 32 is a straight line with slope 1.8 and intercept 32 — identical in form to simple linear regression!' },
@@ -485,6 +482,10 @@ def lift_rounds(n_people: int, capacity: int) -> int:
 
 for n, c in [(0, 4), (4, 4), (11, 4), (12, 4), (1000, 64)]:
     print(f"n={n:>4}, cap={c:>2} -> rounds={lift_rounds(n, c)} (math.ceil={math.ceil(n / c)})")`,
+      tests: `assert lift_rounds(0, 4) == 0
+assert lift_rounds(11, 4) == 3
+assert lift_rounds(12, 4) == 3
+assert lift_rounds(1000, 64) == 16`,
       lineByLine: [
         { line: 'if capacity <= 0: raise ValueError(...)', explanation: 'Prevents ZeroDivisionError and nonsensical negative capacities.' },
         { line: '(n_people + capacity - 1) // capacity', explanation: 'Exact pure-integer ceiling division with zero floating-point rounding error.' },
@@ -576,6 +577,8 @@ m, c = fit_line((0, 50), (5, 110))
 print(f"Learned line: y = {m}x + {c}")
 for km in [0, 3, 8, 10]:
     print(f"  {km} km -> fare = {predict_y(m, c, km)}")`,
+      tests: `assert predict_y(12, 50, 8) == 146
+assert fit_line((0, 50), (5, 110)) == (12.0, 50.0)`,
       lineByLine: [
         { line: 'if x2 == x1: raise ValueError(...)', explanation: 'Guards against division by zero on vertical lines.' },
         { line: 'm = (y2 - y1) / (x2 - x1)', explanation: 'Computes rise over run.' },

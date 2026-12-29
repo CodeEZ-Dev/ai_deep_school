@@ -95,15 +95,18 @@ function pickDiagram(ref: FlatLessonRef): DiagramKind {
   const slug = ref.subtopic.slug;
   if (ref.module.slug === 'start-here') {
     if (slug === 'what-is-ai-ml-llm') return 'ml-overview';
-    if (slug === 'how-to-self-learn-ai') return 'interview-roleplay';
+    if (slug === 'how-to-self-learn-ai') return 'self-learn-roadmap';
     if (slug === 'files-terminal-apis-json') return 'tool-calling';
     if (slug === 'reading-python-errors') return 'python-exception';
     if (slug === 'choosing-free-ai-tools') return 'python-execution';
     return 'nlp-pipeline';
   }
   if (ref.section.slug === 'math-foundations-bridge') {
-    if (slug.includes('derivative') || slug.includes('chain-rule')) return 'gradient-descent';
-    return 'correlation-scatter';
+    if (slug === 'vectors-dot-product') return 'vector-dot-product';
+    if (slug === 'matrices-multiplication') return 'matrix-multiply';
+    if (slug === 'transpose-shapes') return 'matrix-transpose';
+    if (slug === 'chain-rule-intuition') return 'backprop-flow';
+    return 'gradient-descent';
   }
   const s = secNum <= 26 ? secNum - 1 : secNum - 2;
   if (s === 1 || s === 2) return 'python-execution';
@@ -391,23 +394,98 @@ function resolveCodeExample(
     return { hasCode: true, example: exact };
   }
 
-  // 2. Data Structure Practice (§7) unique pure-Python solutions
-  const dsSnippets: Record<string, { code: string; out: string; exp: string }> = {
-    'sum-of-list-elements': { code: 'nums = [12, 7, 25, 4, 18]\ntotal = 0\nfor n in nums:\n    total += n\nprint("Manual sum:", total, "| Built-in sum:", sum(nums))', out: 'Manual sum: 66 | Built-in sum: 66', exp: 'Accumulator loops run in O(n) time and O(1) extra space.' },
-    'largest-list-element': { code: 'nums = [14, 92, 37, 81, 55]\nlargest = nums[0]\nfor n in nums[1:]:\n    if n > largest:\n        largest = n\nprint("Largest:", largest)', out: 'Largest: 92', exp: 'Initializing with `nums[0]` works even when all numbers are negative.' },
-    'remove-duplicates': { code: 'items = [3, 1, 2, 3, 4, 1, 5]\nunique_ordered = list(dict.fromkeys(items))\nprint("Original:", items)\nprint("Deduplicated:", unique_ordered)', out: 'Original: [3, 1, 2, 3, 4, 1, 5]\nDeduplicated: [3, 1, 2, 4, 5]', exp: '`dict.fromkeys()` removes duplicates in O(n) while preserving exact first-seen order.' },
-    'check-uniqueness': { code: 'def all_unique(seq):\n    return len(seq) == len(set(seq))\nprint(all_unique([1, 2, 3, 4]), all_unique([1, 2, 2, 4]))', out: 'True False', exp: 'Equal lengths guarantee all elements are distinct in O(n).' },
-    'reverse-a-list': { code: 'nums = [10, 20, 30, 40, 50]\nleft, right = 0, len(nums) - 1\nwhile left < right:\n    nums[left], nums[right] = nums[right], nums[left]\n    left += 1; right -= 1\nprint("Reversed in-place:", nums)', out: 'Reversed in-place: [50, 40, 30, 20, 10]', exp: 'Two-pointer swap reverses in O(n) time and O(1) extra space.' },
-    'count-odd-and-even-numbers': { code: 'nums = [1, 2, 3, 4, 5, 6, 7, 8, 9]\neven = sum(1 for n in nums if n % 2 == 0)\nodd = len(nums) - even\nprint(f"Even: {even}, Odd: {odd}")', out: 'Even: 4, Odd: 5', exp: 'Modulo `% 2 == 0` identifies even integers reliably.' },
-    'subset-checking': { code: 'a, b = {1, 2}, {1, 2, 3, 4}\nprint("a subset of b:", a.issubset(b), "| operator:", a <= b)', out: 'a subset of b: True | operator: True', exp: 'Set subset checks run far faster than nested loops.' },
-    'maximum-consecutive-difference': { code: 'nums = [1, 7, 3, 10, 2, 15]\nmax_diff = max(abs(b - a) for a, b in zip(nums, nums[1:]))\nprint("Max consecutive diff:", max_diff)', out: 'Max consecutive diff: 13', exp: 'Adjacent pair `(2, 15)` differs by 13.' },
-    'merge-sorted-lists': { code: 'a, b = [1, 4, 7], [2, 3, 8, 9]\ni = j = 0\nmerged = []\nwhile i < len(a) and j < len(b):\n    if a[i] <= b[j]: merged.append(a[i]); i += 1\n    else: merged.append(b[j]); j += 1\nmerged.extend(a[i:]); merged.extend(b[j:])\nprint("Merged:", merged)', out: 'Merged: [1, 2, 3, 4, 7, 8, 9]', exp: 'Classic O(n + m) merge step used inside Merge Sort.' },
-    'rotate-lists': { code: 'nums = [1, 2, 3, 4, 5]\nk = 2 % len(nums)\nrotated_right = nums[-k:] + nums[:-k]\nprint("Rotated right by 2:", rotated_right)', out: 'Rotated right by 2: [4, 5, 1, 2, 3]', exp: 'Using `k % len(nums)` handles rotations larger than list length cleanly.' },
-    'merge-lists-into-dictionaries': { code: 'keys = ["name", "role", "level"]\nvals = ["Priya", "ML Engineer", "L5"]\nprofile = dict(zip(keys, vals))\nprint(profile)', out: "{'name': 'Priya', 'role': 'ML Engineer', 'level': 'L5'}", exp: '`zip()` pairs corresponding elements cleanly.' },
-    'merge-dictionaries': { code: 'defaults = {"lr": 0.001, "epochs": 20}\noverrides = {"epochs": 50, "batch_size": 64}\nconfig = defaults | overrides\nprint(config)', out: "{'lr': 0.001, 'epochs': 50, 'batch_size': 64}", exp: 'Python 3.9+ `|` operator creates a merged dictionary without mutating inputs.' },
-    'word-frequency': { code: 'from collections import Counter\ntext = "ai learns from data and data drives ai models".lower().split()\nprint(dict(Counter(text)))', out: "{'ai': 2, 'learns': 1, 'from': 1, 'data': 2, 'and': 1, 'drives': 1, 'models': 1}", exp: 'Direct precursor to Bag of Words vectorization in NLP.' },
-    'palindromic-tuple': { code: 'def is_palindrome(t):\n    return t == t[::-1]\nprint((1, 2, 3, 2, 1), "->", is_palindrome((1, 2, 3, 2, 1)))\nprint((1, 2, 3), "->", is_palindrome((1, 2, 3)))', out: '(1, 2, 3, 2, 1) -> True\n(1, 2, 3) -> False', exp: 'Slice reversal `[::-1]` reads elements symmetrically.' },
-    'merge-dictionaries-common-keys': { code: 'd1 = {"a": 10, "b": 20}\nd2 = {"b": 5, "c": 15}\nmerged = {}\nfor d in (d1, d2):\n    for k, v in d.items():\n        merged[k] = merged.get(k, 0) + v\nprint(merged)', out: "{'a': 10, 'b': 25, 'c': 15}", exp: 'Shared key `"b"` is summed cleanly (`20 + 5 = 25`).' },
+  // 2. Data Structure Practice unique pure-Python solutions with auto-checks
+  const dsSnippets: Record<string, { code: string; out: string; exp: string; tests: string }> = {
+    'sum-of-list-elements': {
+      code: 'nums = [12, 7, 25, 4, 18]\ntotal = 0\nfor n in nums:\n    total += n\nprint("Manual sum:", total, "| Built-in sum:", sum(nums))',
+      out: 'Manual sum: 66 | Built-in sum: 66',
+      exp: 'Accumulator loops run in O(n) time and O(1) extra space.',
+      tests: 'assert total == 66, f"Expected total == 66, got {total}"\nassert total == sum(nums)',
+    },
+    'largest-list-element': {
+      code: 'nums = [14, 92, 37, 81, 55]\nlargest = nums[0]\nfor n in nums[1:]:\n    if n > largest:\n        largest = n\nprint("Largest:", largest)',
+      out: 'Largest: 92',
+      exp: 'Initializing with `nums[0]` works even when all numbers are negative.',
+      tests: 'assert largest == 92, f"Expected largest == 92, got {largest}"\nassert largest == max(nums)',
+    },
+    'remove-duplicates': {
+      code: 'items = [3, 1, 2, 3, 4, 1, 5]\nunique_ordered = list(dict.fromkeys(items))\nprint("Original:", items)\nprint("Deduplicated:", unique_ordered)',
+      out: 'Original: [3, 1, 2, 3, 4, 1, 5]\nDeduplicated: [3, 1, 2, 4, 5]',
+      exp: '`dict.fromkeys()` removes duplicates in O(n) while preserving exact first-seen order.',
+      tests: 'assert unique_ordered == [3, 1, 2, 4, 5]\nassert len(unique_ordered) == len(set(items))',
+    },
+    'check-uniqueness': {
+      code: 'def all_unique(seq):\n    return len(seq) == len(set(seq))\nprint(all_unique([1, 2, 3, 4]), all_unique([1, 2, 2, 4]))',
+      out: 'True False',
+      exp: 'Equal lengths guarantee all elements are distinct in O(n).',
+      tests: 'assert all_unique([1, 2, 3, 4]) is True\nassert all_unique([1, 2, 2, 4]) is False\nassert all_unique([]) is True',
+    },
+    'reverse-a-list': {
+      code: 'nums = [10, 20, 30, 40, 50]\nleft, right = 0, len(nums) - 1\nwhile left < right:\n    nums[left], nums[right] = nums[right], nums[left]\n    left += 1; right -= 1\nprint("Reversed in-place:", nums)',
+      out: 'Reversed in-place: [50, 40, 30, 20, 10]',
+      exp: 'Two-pointer swap reverses in O(n) time and O(1) extra space.',
+      tests: 'assert nums == [50, 40, 30, 20, 10], f"Expected reversed list, got {nums}"',
+    },
+    'count-odd-and-even-numbers': {
+      code: 'nums = [1, 2, 3, 4, 5, 6, 7, 8, 9]\neven = sum(1 for n in nums if n % 2 == 0)\nodd = len(nums) - even\nprint(f"Even: {even}, Odd: {odd}")',
+      out: 'Even: 4, Odd: 5',
+      exp: 'Modulo `% 2 == 0` identifies even integers reliably.',
+      tests: 'assert even == 4, f"Expected 4 evens, got {even}"\nassert odd == 5, f"Expected 5 odds, got {odd}"',
+    },
+    'subset-checking': {
+      code: 'a, b = {1, 2}, {1, 2, 3, 4}\nprint("a subset of b:", a.issubset(b), "| operator:", a <= b)',
+      out: 'a subset of b: True | operator: True',
+      exp: 'Set subset checks run far faster than nested loops.',
+      tests: 'assert a.issubset(b) is True\nassert (b <= a) is False',
+    },
+    'maximum-consecutive-difference': {
+      code: 'nums = [1, 7, 3, 10, 2, 15]\nmax_diff = max(abs(b - a) for a, b in zip(nums, nums[1:]))\nprint("Max consecutive diff:", max_diff)',
+      out: 'Max consecutive diff: 13',
+      exp: 'Adjacent pair `(2, 15)` differs by 13.',
+      tests: 'assert max_diff == 13, f"Expected 13, got {max_diff}"',
+    },
+    'merge-sorted-lists': {
+      code: 'a, b = [1, 4, 7], [2, 3, 8, 9]\ni = j = 0\nmerged = []\nwhile i < len(a) and j < len(b):\n    if a[i] <= b[j]: merged.append(a[i]); i += 1\n    else: merged.append(b[j]); j += 1\nmerged.extend(a[i:]); merged.extend(b[j:])\nprint("Merged:", merged)',
+      out: 'Merged: [1, 2, 3, 4, 7, 8, 9]',
+      exp: 'Classic O(n + m) merge step used inside Merge Sort.',
+      tests: 'assert merged == [1, 2, 3, 4, 7, 8, 9]\nassert merged == sorted(a + b)',
+    },
+    'rotate-lists': {
+      code: 'nums = [1, 2, 3, 4, 5]\nk = 2 % len(nums)\nrotated_right = nums[-k:] + nums[:-k]\nprint("Rotated right by 2:", rotated_right)',
+      out: 'Rotated right by 2: [4, 5, 1, 2, 3]',
+      exp: 'Using `k % len(nums)` handles rotations larger than list length cleanly.',
+      tests: 'assert rotated_right == [4, 5, 1, 2, 3], f"Unexpected rotation: {rotated_right}"',
+    },
+    'merge-lists-into-dictionaries': {
+      code: 'keys = ["name", "role", "level"]\nvals = ["Priya", "ML Engineer", "L5"]\nprofile = dict(zip(keys, vals))\nprint(profile)',
+      out: "{'name': 'Priya', 'role': 'ML Engineer', 'level': 'L5'}",
+      exp: '`zip()` pairs corresponding elements cleanly.',
+      tests: 'assert profile["name"] == "Priya"\nassert profile["role"] == "ML Engineer"\nassert len(profile) == 3',
+    },
+    'merge-dictionaries': {
+      code: 'defaults = {"lr": 0.001, "epochs": 20}\noverrides = {"epochs": 50, "batch_size": 64}\nconfig = defaults | overrides\nprint(config)',
+      out: "{'lr': 0.001, 'epochs': 50, 'batch_size': 64}",
+      exp: 'Python 3.9+ `|` operator creates a merged dictionary without mutating inputs.',
+      tests: 'assert config["epochs"] == 50\nassert config["lr"] == 0.001\nassert config["batch_size"] == 64',
+    },
+    'word-frequency': {
+      code: 'from collections import Counter\ntext = "ai learns from data and data drives ai models".lower().split()\nprint(dict(Counter(text)))',
+      out: "{'ai': 2, 'learns': 1, 'from': 1, 'data': 2, 'and': 1, 'drives': 1, 'models': 1}",
+      exp: 'Direct precursor to Bag of Words vectorization in NLP.',
+      tests: 'c = Counter(text)\nassert c["ai"] == 2\nassert c["data"] == 2\nassert c["models"] == 1',
+    },
+    'palindromic-tuple': {
+      code: 'def is_palindrome(t):\n    return t == t[::-1]\nprint((1, 2, 3, 2, 1), "->", is_palindrome((1, 2, 3, 2, 1)))\nprint((1, 2, 3), "->", is_palindrome((1, 2, 3)))',
+      out: '(1, 2, 3, 2, 1) -> True\n(1, 2, 3) -> False',
+      exp: 'Slice reversal `[::-1]` reads elements symmetrically.',
+      tests: 'assert is_palindrome((1, 2, 3, 2, 1)) is True\nassert is_palindrome((1, 2, 3)) is False\nassert is_palindrome(()) is True',
+    },
+    'merge-dictionaries-common-keys': {
+      code: 'd1 = {"a": 10, "b": 20}\nd2 = {"b": 5, "c": 15}\nmerged = {}\nfor d in (d1, d2):\n    for k, v in d.items():\n        merged[k] = merged.get(k, 0) + v\nprint(merged)',
+      out: "{'a': 10, 'b': 25, 'c': 15}",
+      exp: 'Shared key `"b"` is summed cleanly (`20 + 5 = 25`).',
+      tests: 'assert merged == {"a": 10, "b": 25, "c": 15}',
+    },
   };
   if (dsSnippets[slug]) {
     const s = dsSnippets[slug];
@@ -417,12 +495,48 @@ function resolveCodeExample(
         title: `${title} — Runnable Python Solution`,
         filename: `${slug.replace(/-/g, '_')}.py`,
         code: s.code,
+        tests: s.tests,
         lineByLine: [
           { line: s.code.split('\n')[0], explanation: 'Sets up clear sample input data to test the logic.' },
           { line: s.code.split('\n').slice(-1)[0], explanation: 'Prints the final result for instant verification.' },
         ],
         expectedOutput: s.out,
         outputExplanation: s.exp,
+      },
+    };
+  }
+
+  // Remaining Function Practice auto-checks (area-of-a-rectangle & distance-covered)
+  if (slug === 'area-of-rectangle') {
+    return {
+      hasCode: true,
+      example: {
+        title: 'Area of a Rectangle — Python Practice',
+        filename: 'area_rectangle.py',
+        code: 'def area_of_rectangle(length: float, width: float) -> float:\n    if length < 0 or width < 0:\n        raise ValueError("Dimensions cannot be negative")\n    return length * width\n\nprint("Area(8, 5):", area_of_rectangle(8, 5))\nprint("Area(3.5, 4):", area_of_rectangle(3.5, 4))',
+        tests: 'assert area_of_rectangle(8, 5) == 40\nassert area_of_rectangle(3.5, 4) == 14.0\nassert area_of_rectangle(0, 10) == 0',
+        lineByLine: [
+          { line: 'if length < 0 or width < 0:', explanation: 'Guards against impossible negative side lengths.' },
+          { line: 'return length * width', explanation: 'Computes area cleanly for ints or floats.' },
+        ],
+        expectedOutput: 'Area(8, 5): 40\nArea(3.5, 4): 14.0',
+        outputExplanation: 'Returns the exact product of length and width with input validation.',
+      },
+    };
+  }
+  if (slug === 'distance-covered-by-vehicle') {
+    return {
+      hasCode: true,
+      example: {
+        title: 'Distance Covered by a Vehicle — Python Practice',
+        filename: 'distance_vehicle.py',
+        code: 'def distance_covered(speed_kmh: float, time_hours: float) -> float:\n    if speed_kmh < 0 or time_hours < 0:\n        raise ValueError("Speed and time must be non-negative")\n    return speed_kmh * time_hours\n\nprint("60 km/h for 2.5h:", distance_covered(60, 2.5), "km")',
+        tests: 'assert distance_covered(60, 2.5) == 150.0\nassert distance_covered(0, 5) == 0\nassert distance_covered(80, 1.5) == 120.0',
+        lineByLine: [
+          { line: 'return speed_kmh * time_hours', explanation: 'Applies d = v × t with matching units (km/h × h = km).' },
+        ],
+        expectedOutput: '60 km/h for 2.5h: 150.0 km',
+        outputExplanation: 'Constant-speed motion multiplies speed by elapsed time.',
       },
     };
   }

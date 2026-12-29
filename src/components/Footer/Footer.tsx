@@ -13,8 +13,12 @@ export const Footer: React.FC = () => (
             aria-label="AI Deep School — Home"
           >
             <img
-              src={`${import.meta.env.BASE_URL}images/ai-deep-school-logo.png`}
+              src={`${import.meta.env.BASE_URL}images/ai-deep-school-logo.webp`}
               alt="AI Deep School — Understand AI. Build the Future."
+              width={132}
+              height={44}
+              loading="lazy"
+              decoding="async"
               className="h-11 w-auto object-contain select-none"
             />
           </Link>

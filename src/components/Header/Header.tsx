@@ -33,8 +33,11 @@ export const Header: React.FC<HeaderProps> = ({ onOpenSidebar, onOpenSearch }) =
             aria-label="AI Deep School — Home"
           >
             <img
-              src={`${import.meta.env.BASE_URL}images/ai-deep-school-logo.png`}
+              src={`${import.meta.env.BASE_URL}images/ai-deep-school-logo.webp`}
               alt="AI Deep School — Understand AI. Build the Future."
+              width={198}
+              height={66}
+              decoding="async"
               className="h-14 sm:h-[66px] w-auto object-contain select-none"
             />
           </Link>

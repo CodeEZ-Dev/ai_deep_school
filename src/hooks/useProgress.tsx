@@ -24,24 +24,31 @@ const DEFAULT_PROGRESS: ProgressState = {
   selectedPath: 'absolute-beginner',
   dailyGoal: 3,
   dailyLog: {},
+  bookmarks: [],
+  lessonNotes: {},
 };
+
+function sanitizeProgress(raw: Partial<ProgressState>): ProgressState {
+  return {
+    completedLessons: Array.isArray(raw.completedLessons) ? raw.completedLessons : [],
+    visitedLessons: Array.isArray(raw.visitedLessons) ? raw.visitedLessons : [],
+    quizScores: raw.quizScores && typeof raw.quizScores === 'object' ? raw.quizScores : {},
+    completedHomework: Array.isArray(raw.completedHomework) ? raw.completedHomework : [],
+    streakDays: typeof raw.streakDays === 'number' ? raw.streakDays : 0,
+    lastActiveDate: typeof raw.lastActiveDate === 'string' ? raw.lastActiveDate : '',
+    selectedPath: typeof raw.selectedPath === 'string' ? raw.selectedPath : 'absolute-beginner',
+    dailyGoal: typeof raw.dailyGoal === 'number' && raw.dailyGoal > 0 ? raw.dailyGoal : 3,
+    dailyLog: raw.dailyLog && typeof raw.dailyLog === 'object' ? raw.dailyLog : {},
+    bookmarks: Array.isArray(raw.bookmarks) ? raw.bookmarks : [],
+    lessonNotes: raw.lessonNotes && typeof raw.lessonNotes === 'object' ? raw.lessonNotes : {},
+  };
+}
 
 function loadProgress(): ProgressState {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (!raw) return DEFAULT_PROGRESS;
-    const parsed = JSON.parse(raw) as Partial<ProgressState>;
-    return {
-      completedLessons: Array.isArray(parsed.completedLessons) ? parsed.completedLessons : [],
-      visitedLessons: Array.isArray(parsed.visitedLessons) ? parsed.visitedLessons : [],
-      quizScores: parsed.quizScores && typeof parsed.quizScores === 'object' ? parsed.quizScores : {},
-      completedHomework: Array.isArray(parsed.completedHomework) ? parsed.completedHomework : [],
-      streakDays: typeof parsed.streakDays === 'number' ? parsed.streakDays : 0,
-      lastActiveDate: typeof parsed.lastActiveDate === 'string' ? parsed.lastActiveDate : '',
-      selectedPath: typeof parsed.selectedPath === 'string' ? parsed.selectedPath : 'absolute-beginner',
-      dailyGoal: typeof parsed.dailyGoal === 'number' && parsed.dailyGoal > 0 ? parsed.dailyGoal : 3,
-      dailyLog: parsed.dailyLog && typeof parsed.dailyLog === 'object' ? parsed.dailyLog : {},
-    };
+    return sanitizeProgress(JSON.parse(raw) as Partial<ProgressState>);
   } catch {
     return DEFAULT_PROGRESS;
   }
@@ -71,6 +78,11 @@ interface AcademyContextValue {
   toggleHomeworkComplete: (lessonKey: string, level: string) => void;
   setSelectedPath: (pathId: string) => void;
   setDailyGoal: (goal: number) => void;
+  toggleBookmark: (lessonKey: string) => void;
+  isBookmarked: (lessonKey: string) => boolean;
+  saveLessonNote: (lessonKey: string, text: string) => void;
+  exportProgress: () => void;
+  importProgress: (jsonText: string) => boolean;
   resetProgress: () => void;
 }
 
@@ -195,6 +207,50 @@ export const AcademyProvider: React.FC<{ children: React.ReactNode }> = ({ child
     setProgress((prev) => ({ ...prev, dailyGoal: Math.max(1, Math.min(20, goal)) }));
   }, []);
 
+  const toggleBookmark = useCallback((lessonKey: string) => {
+    setProgress((prev) => {
+      const current = prev.bookmarks || [];
+      const exists = current.includes(lessonKey);
+      return {
+        ...prev,
+        bookmarks: exists ? current.filter((k) => k !== lessonKey) : [lessonKey, ...current],
+      };
+    });
+  }, []);
+
+  const isBookmarked = useCallback(
+    (lessonKey: string) => (progress.bookmarks || []).includes(lessonKey),
+    [progress.bookmarks]
+  );
+
+  const saveLessonNote = useCallback((lessonKey: string, text: string) => {
+    setProgress((prev) => ({
+      ...prev,
+      lessonNotes: { ...(prev.lessonNotes || {}), [lessonKey]: text },
+    }));
+  }, []);
+
+  const exportProgress = useCallback(() => {
+    const blob = new Blob([JSON.stringify(progress, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `ai-deep-school-progress-${getTodayISO()}.json`;
+    a.click();
+    URL.revokeObjectURL(url);
+  }, [progress]);
+
+  const importProgress = useCallback((jsonText: string) => {
+    try {
+      const parsed = JSON.parse(jsonText) as Partial<ProgressState>;
+      if (!parsed || typeof parsed !== 'object') return false;
+      setProgress(sanitizeProgress(parsed));
+      return true;
+    } catch {
+      return false;
+    }
+  }, []);
+
   const resetProgress = useCallback(() => {
     setProgress(DEFAULT_PROGRESS);
   }, []);
@@ -217,6 +273,11 @@ export const AcademyProvider: React.FC<{ children: React.ReactNode }> = ({ child
         toggleHomeworkComplete,
         setSelectedPath,
         setDailyGoal,
+        toggleBookmark,
+        isBookmarked,
+        saveLessonNote,
+        exportProgress,
+        importProgress,
         resetProgress,
       }}
     >

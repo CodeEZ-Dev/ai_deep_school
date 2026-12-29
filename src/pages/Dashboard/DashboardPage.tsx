@@ -15,6 +15,9 @@ import {
   Sparkles,
   Plus,
   Minus,
+  Download,
+  Upload,
+  Bookmark,
 } from 'lucide-react';
 import {
   ResponsiveContainer,
@@ -39,7 +42,19 @@ import { useAcademy } from '../../hooks/useProgress';
 import { ProgressBar } from '../../components/ProgressBar/ProgressBar';
 
 export const DashboardPage: React.FC = () => {
-  const { progress, resetProgress, todayCompleted, dailyGoal, setDailyGoal } = useAcademy();
+  const {
+    progress,
+    resetProgress,
+    exportProgress,
+    importProgress,
+    todayCompleted,
+    dailyGoal,
+    setDailyGoal,
+  } = useAcademy();
+  const fileInputRef = React.useRef<HTMLInputElement>(null);
+  const bookmarkedLessons = (progress.bookmarks || [])
+    .map((k) => ALL_LESSONS.find((l) => l.key === k))
+    .filter((l): l is (typeof ALL_LESSONS)[number] => !!l);
 
   const completedCount = progress.completedLessons.length;
   const pct = Math.round((completedCount / Math.max(TOTAL_LESSONS, 1)) * 100);
@@ -146,6 +161,41 @@ export const DashboardPage: React.FC = () => {
 
           <button
             type="button"
+            onClick={exportProgress}
+            className="btn-secondary text-xs py-2"
+            title="Download progress backup JSON"
+          >
+            <Download className="h-3.5 w-3.5" /> Backup
+          </button>
+
+          <button
+            type="button"
+            onClick={() => fileInputRef.current?.click()}
+            className="btn-secondary text-xs py-2"
+            title="Restore progress from a backup JSON file"
+          >
+            <Upload className="h-3.5 w-3.5" /> Restore
+          </button>
+          <input
+            ref={fileInputRef}
+            type="file"
+            accept="application/json,.json"
+            className="hidden"
+            onChange={(e) => {
+              const file = e.target.files?.[0];
+              if (!file) return;
+              const reader = new FileReader();
+              reader.onload = () => {
+                const ok = importProgress(String(reader.result || ''));
+                window.alert(ok ? 'Progress restored successfully!' : 'Invalid backup file.');
+              };
+              reader.readAsText(file);
+              e.target.value = '';
+            }}
+          />
+
+          <button
+            type="button"
             onClick={() => {
               if (window.confirm('Reset all saved lesson completions, quiz scores, and homework status?')) {
                 resetProgress();
@@ -157,6 +207,31 @@ export const DashboardPage: React.FC = () => {
           </button>
         </div>
       </div>
+
+      {bookmarkedLessons.length > 0 && (
+        <div className="card p-5 space-y-3">
+          <div className="flex items-center gap-2">
+            <Bookmark className="h-4 w-4 text-amber-400" />
+            <h2 className="text-sm font-bold text-slate-900 dark:text-white">
+              Saved for Revision ({bookmarkedLessons.length})
+            </h2>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
+            {bookmarkedLessons.slice(0, 8).map((ref) => (
+              <Link
+                key={ref.key}
+                to={ref.path}
+                className="rounded-xl border border-slate-200 dark:border-[#242845] bg-slate-50 dark:bg-[#161930] px-3 py-2.5 hover:border-brand-400 transition"
+              >
+                <div className="text-xs font-semibold text-slate-900 dark:text-white truncate">
+                  {ref.subtopic.title}
+                </div>
+                <div className="text-[11px] text-slate-500 truncate mt-0.5">{ref.module.shortTitle}</div>
+              </Link>
+            ))}
+          </div>
+        </div>
+      )}
 
       {/* Main Learnix Bento Grid */}
       <div className="grid grid-cols-1 xl:grid-cols-12 gap-6">

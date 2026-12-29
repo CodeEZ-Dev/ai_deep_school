@@ -123,6 +123,10 @@ export type DiagramKind =
   | 'knowledge-distillation'
   | 'vit-patches'
   | 'audio-llm-tts'
+  | 'self-learn-roadmap'
+  | 'vector-dot-product'
+  | 'matrix-multiply'
+  | 'matrix-transpose'
   | 'rag-architecture'
   | 'agent-workflow'
   | 'multi-agent'
@@ -308,6 +312,8 @@ export interface ProgressState {
   selectedPath: string;
   dailyGoal?: number;
   dailyLog?: Record<string, number>; // YYYY-MM-DD -> lessons completed that day
+  bookmarks?: string[]; // saved-for-revision lesson keys
+  lessonNotes?: Record<string, string>; // personal notes per lesson key
 }
 
 export interface ProjectItem {

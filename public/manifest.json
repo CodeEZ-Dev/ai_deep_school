@@ -1,0 +1,22 @@
+{
+  "name": "AI Deep School",
+  "short_name": "AI Deep School",
+  "description": "Learn AI, Python, Math, Statistics, ML, Deep Learning, RAG, GenAI, Agentic AI & MCP from scratch — free and interactive.",
+  "start_url": "/ai_deep_school/",
+  "scope": "/ai_deep_school/",
+  "display": "standalone",
+  "background_color": "#0a0b14",
+  "theme_color": "#6340f5",
+  "icons": [
+    {
+      "src": "/ai_deep_school/favicon/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    },
+    {
+      "src": "/ai_deep_school/images/ai-deep-school-logo.png",
+      "sizes": "2000x666",
+      "type": "image/png"
+    }
+  ]
+}

@@ -21,6 +21,8 @@ import {
   Code2,
   Columns,
   Maximize2,
+  Bookmark,
+  NotebookPen,
 } from 'lucide-react';
 import {
   ALL_LESSONS,
@@ -86,7 +88,15 @@ const Expandable: React.FC<{
 
 export const LessonPage: React.FC = () => {
   const { moduleSlug = '', slug = '' } = useParams();
-  const { isLessonComplete, toggleLessonComplete, recordVisit } = useAcademy();
+  const {
+    progress,
+    isLessonComplete,
+    toggleLessonComplete,
+    isBookmarked,
+    toggleBookmark,
+    saveLessonNote,
+    recordVisit,
+  } = useAcademy();
   const [openExercises, setOpenExercises] = useState<Record<number, boolean>>({});
   const [openInterviews, setOpenInterviews] = useState<Record<number, boolean>>({});
   const [rightPanelTab, setRightPanelTab] = useState<'ide' | 'companion'>('ide');
@@ -117,6 +127,8 @@ export const LessonPage: React.FC = () => {
   const lesson = getLessonContent(ref);
   const hasCode = lesson.hasCodeExample !== false && !!lesson.codeExample.code.trim();
   const completed = isLessonComplete(ref.key);
+  const saved = isBookmarked(ref.key);
+  const noteText = progress.lessonNotes?.[ref.key] || '';
   const { prev, next } = getPrevNextLessons(ref.key);
   const related = getRelatedLessons(ref, 4);
   const accent = MODULE_ACCENT_STYLES[ref.module.slug];
@@ -244,18 +256,34 @@ export const LessonPage: React.FC = () => {
                 )}
               </div>
 
-              <button
-                type="button"
-                onClick={() => toggleLessonComplete(ref.key)}
-                className={`inline-flex items-center gap-1.5 rounded-xl px-3.5 py-1.5 text-xs font-semibold transition ${
-                  completed
-                    ? 'bg-emerald-600 text-white hover:bg-emerald-500'
-                    : 'border border-slate-200 dark:border-[#2a2f52] bg-white dark:bg-[#181b33] text-slate-700 dark:text-slate-200 hover:border-emerald-400'
-                }`}
-              >
-                {completed ? <CheckCircle2 className="h-3.5 w-3.5" /> : <Circle className="h-3.5 w-3.5" />}
-                {completed ? 'Completed' : 'Mark Completed'}
-              </button>
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => toggleBookmark(ref.key)}
+                  className={`inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-semibold transition ${
+                    saved
+                      ? 'bg-amber-500/20 text-amber-700 dark:text-amber-300 border border-amber-400/50'
+                      : 'border border-slate-200 dark:border-[#2a2f52] bg-white dark:bg-[#181b33] text-slate-600 dark:text-slate-300 hover:border-amber-400'
+                  }`}
+                  title={saved ? 'Remove from revision bookmarks' : 'Save for revision'}
+                >
+                  <Bookmark className={`h-3.5 w-3.5 ${saved ? 'fill-current' : ''}`} />
+                  {saved ? 'Saved' : 'Save'}
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => toggleLessonComplete(ref.key)}
+                  className={`inline-flex items-center gap-1.5 rounded-xl px-3.5 py-1.5 text-xs font-semibold transition ${
+                    completed
+                      ? 'bg-emerald-600 text-white hover:bg-emerald-500'
+                      : 'border border-slate-200 dark:border-[#2a2f52] bg-white dark:bg-[#181b33] text-slate-700 dark:text-slate-200 hover:border-emerald-400'
+                  }`}
+                >
+                  {completed ? <CheckCircle2 className="h-3.5 w-3.5" /> : <Circle className="h-3.5 w-3.5" />}
+                  {completed ? 'Completed' : 'Mark Completed'}
+                </button>
+              </div>
             </div>
 
             <div className="space-y-1.5">
@@ -497,6 +525,23 @@ export const LessonPage: React.FC = () => {
           </Expandable>
 
           {/* Mistakes & Best Practices */}
+          <Expandable
+            title="My Personal Notes"
+            subtitle={noteText ? 'Saved locally in your browser' : 'Jot down key takeaways or questions'}
+            defaultOpen={false}
+            icon={<NotebookPen className="h-4 w-4" />}
+          >
+            <div className="pt-2 space-y-2">
+              <textarea
+                value={noteText}
+                onChange={(e) => saveLessonNote(ref.key, e.target.value)}
+                rows={4}
+                placeholder={`Write your own notes for ${lesson.title}... (auto-saved)`}
+                className="w-full rounded-xl border border-slate-200 dark:border-[#2a2f52] bg-slate-50 dark:bg-[#0d0f1e] p-3 text-sm text-slate-800 dark:text-slate-200 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-500/40"
+              />
+            </div>
+          </Expandable>
+
           <Expandable
             title="Common Mistakes & Best Practices"
             subtitle="Avoid classic pitfalls early"

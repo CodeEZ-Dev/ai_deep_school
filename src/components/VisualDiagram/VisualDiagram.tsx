@@ -98,6 +98,10 @@ import {
   KnowledgeDistillationSVG,
   VitPatchesSVG,
   AudioLlmTtsSVG,
+  SelfLearnRoadmapSVG,
+  VectorDotProductSVG,
+  MatrixMultiplySVG,
+  MatrixTransposeSVG,
 } from './AIDiagrams';
 
 interface VisualDiagramProps {
@@ -644,6 +648,14 @@ export const VisualDiagram: React.FC<VisualDiagramProps> = ({ kind, title, capti
         return <VitPatchesSVG />;
       case 'audio-llm-tts':
         return <AudioLlmTtsSVG />;
+      case 'self-learn-roadmap':
+        return <SelfLearnRoadmapSVG />;
+      case 'vector-dot-product':
+        return <VectorDotProductSVG />;
+      case 'matrix-multiply':
+        return <MatrixMultiplySVG />;
+      case 'matrix-transpose':
+        return <MatrixTransposeSVG />;
       case 'neural-network':
         return <NeuralNetSVG />;
       case 'python-memory':

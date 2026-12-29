@@ -334,3 +334,85 @@ export const AudioLlmTtsSVG: React.FC = () => (
     ]}
   />
 );
+
+export const SelfLearnRoadmapSVG: React.FC = () => (
+  <Boxes
+    steps={[
+      { label: '1. Read Simple', sub: '15 min · Core concept', color: '#3b82f6' },
+      { label: '2. Run & Tweak', sub: '15 min · Break code', color: '#8b5cf6' },
+      { label: '3. Auto-Check', sub: '10 min · Verify output', color: '#f59e0b' },
+      { label: '4. Build Tiny', sub: '20 min · Weekly project', color: '#10b981' },
+    ]}
+  />
+);
+
+export const VectorDotProductSVG: React.FC = () => (
+  <svg viewBox="0 0 640 165" className="w-full h-auto max-h-48">
+    <rect x="20" y="26" width="150" height="110" rx="14" fill="#3b82f6" fillOpacity="0.14" stroke="#3b82f6" strokeWidth="2" />
+    <text x="95" y="54" textAnchor="middle" fontSize="12" fontWeight="700" fill="#3b82f6">Vector a</text>
+    <text x="95" y="84" textAnchor="middle" fontSize="13" fontWeight="700" className="fill-slate-900 dark:fill-slate-100">[2,  3,  4]</text>
+    <text x="95" y="114" textAnchor="middle" fontSize="10" className="fill-slate-500">Features</text>
+
+    <text x="195" y="86" textAnchor="middle" fontSize="22" fontWeight="700" className="fill-slate-600 dark:fill-slate-300">·</text>
+
+    <rect x="220" y="26" width="150" height="110" rx="14" fill="#8b5cf6" fillOpacity="0.14" stroke="#8b5cf6" strokeWidth="2" />
+    <text x="295" y="54" textAnchor="middle" fontSize="12" fontWeight="700" fill="#8b5cf6">Vector b</text>
+    <text x="295" y="84" textAnchor="middle" fontSize="13" fontWeight="700" className="fill-slate-900 dark:fill-slate-100">[1,  0,  5]</text>
+    <text x="295" y="114" textAnchor="middle" fontSize="10" className="fill-slate-500">Weights</text>
+
+    <text x="396" y="86" textAnchor="middle" fontSize="20" fontWeight="700" className="fill-slate-600 dark:fill-slate-300">=</text>
+
+    <rect x="422" y="26" width="198" height="110" rx="14" fill="#10b981" fillOpacity="0.14" stroke="#10b981" strokeWidth="2" />
+    <text x="521" y="54" textAnchor="middle" fontSize="12" fontWeight="700" fill="#059669">Scalar Score</text>
+    <text x="521" y="82" textAnchor="middle" fontSize="11.5" fontWeight="600" className="fill-slate-800 dark:fill-slate-100">2×1 + 3×0 + 4×5</text>
+    <text x="521" y="112" textAnchor="middle" fontSize="18" fontWeight="800" fill="#10b981">= 22</text>
+  </svg>
+);
+
+export const MatrixMultiplySVG: React.FC = () => (
+  <svg viewBox="0 0 640 165" className="w-full h-auto max-h-48">
+    <rect x="20" y="28" width="150" height="106" rx="12" fill="#3b82f6" fillOpacity="0.14" stroke="#3b82f6" strokeWidth="2" />
+    <text x="95" y="58" textAnchor="middle" fontSize="12.5" fontWeight="700" fill="#3b82f6">Matrix A</text>
+    <text x="95" y="86" textAnchor="middle" fontSize="14" fontWeight="700" className="fill-slate-900 dark:fill-slate-100">(m × k)</text>
+    <text x="95" y="112" textAnchor="middle" fontSize="10" className="fill-slate-500">m rows · k cols</text>
+
+    <text x="195" y="86" textAnchor="middle" fontSize="20" fontWeight="700" fill="#f59e0b">@</text>
+
+    <rect x="220" y="28" width="150" height="106" rx="12" fill="#8b5cf6" fillOpacity="0.14" stroke="#8b5cf6" strokeWidth="2" />
+    <text x="295" y="58" textAnchor="middle" fontSize="12.5" fontWeight="700" fill="#8b5cf6">Matrix B</text>
+    <text x="295" y="86" textAnchor="middle" fontSize="14" fontWeight="700" className="fill-slate-900 dark:fill-slate-100">(k × n)</text>
+    <text x="295" y="112" textAnchor="middle" fontSize="10" className="fill-slate-500">Inner k must match!</text>
+
+    <text x="396" y="86" textAnchor="middle" fontSize="20" fontWeight="700" className="fill-slate-600 dark:fill-slate-300">=</text>
+
+    <rect x="422" y="28" width="198" height="106" rx="12" fill="#10b981" fillOpacity="0.14" stroke="#10b981" strokeWidth="2" />
+    <text x="521" y="58" textAnchor="middle" fontSize="12.5" fontWeight="700" fill="#059669">Output A @ B</text>
+    <text x="521" y="86" textAnchor="middle" fontSize="14" fontWeight="700" className="fill-slate-900 dark:fill-slate-100">(m × n)</text>
+    <text x="521" y="112" textAnchor="middle" fontSize="10" className="fill-slate-500">Outer shapes survive</text>
+
+    <rect x="130" y="142" width="380" height="18" rx="6" fill="#f59e0b" fillOpacity="0.14" />
+    <text x="320" y="155" textAnchor="middle" fontSize="10" fontWeight="700" fill="#d97706">
+      Neural Layer Example: (32 × 128) @ (128 × 64) → (32 × 64)
+    </text>
+  </svg>
+);
+
+export const MatrixTransposeSVG: React.FC = () => (
+  <svg viewBox="0 0 600 165" className="w-full h-auto max-h-48">
+    <rect x="40" y="34" width="160" height="96" rx="12" fill="#3b82f6" fillOpacity="0.14" stroke="#3b82f6" strokeWidth="2" />
+    <text x="120" y="58" textAnchor="middle" fontSize="12" fontWeight="700" fill="#3b82f6">A  (2 × 3)</text>
+    <text x="120" y="84" textAnchor="middle" fontSize="12.5" fontWeight="700" className="fill-slate-900 dark:fill-slate-100">[ 1   2   3 ]</text>
+    <text x="120" y="108" textAnchor="middle" fontSize="12.5" fontWeight="700" className="fill-slate-900 dark:fill-slate-100">[ 4   5   6 ]</text>
+
+    <text x="300" y="78" textAnchor="middle" fontSize="12" fontWeight="700" fill="#f59e0b">Transpose (Aᵀ)</text>
+    <line x1="216" y1="88" x2="384" y2="88" stroke="#f59e0b" strokeWidth="2.4" />
+    <polygon points="379,83 387,88 379,93" fill="#f59e0b" />
+    <text x="300" y="106" textAnchor="middle" fontSize="10" className="fill-slate-500">Rows ⇄ Columns</text>
+
+    <rect x="400" y="20" width="160" height="126" rx="12" fill="#10b981" fillOpacity="0.14" stroke="#10b981" strokeWidth="2" />
+    <text x="480" y="44" textAnchor="middle" fontSize="12" fontWeight="700" fill="#059669">Aᵀ  (3 × 2)</text>
+    <text x="480" y="72" textAnchor="middle" fontSize="12.5" fontWeight="700" className="fill-slate-900 dark:fill-slate-100">[ 1   4 ]</text>
+    <text x="480" y="98" textAnchor="middle" fontSize="12.5" fontWeight="700" className="fill-slate-900 dark:fill-slate-100">[ 2   5 ]</text>
+    <text x="480" y="124" textAnchor="middle" fontSize="12.5" fontWeight="700" className="fill-slate-900 dark:fill-slate-100">[ 3   6 ]</text>
+  </svg>
+);
